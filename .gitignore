@@ -25,6 +25,9 @@ npm-debug.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# netlify
+.netlify/
+
 # impeccable runtime / local
 .impeccable/config.local.json
 .impeccable/mocks/
