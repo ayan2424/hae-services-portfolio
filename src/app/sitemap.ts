@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { CASE_STUDIES } from "@/data/portfolio";
 import { ALL_EDITIONS } from "@/data/editions";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://haeservices.studio";
 
