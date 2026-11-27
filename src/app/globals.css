@@ -1,0 +1,437 @@
+@import "tailwindcss";
+
+:root {
+  --color-obsidian: #09090b;
+  --color-obsidian-deep: #050507;
+  --color-basalt: #111114;
+  --color-graphite: #18181c;
+  --color-graphite-hover: #202026;
+
+  --color-alabaster: #f4efe6;
+  --color-stone: #b2aaa0;
+  --color-stone-dim: #8a8278;
+
+  --color-gold: #d4af6a;
+  --color-gold-bright: #e6c785;
+  --color-gold-muted: #9a793b;
+  --color-gold-tint: rgba(212, 175, 106, 0.08);
+  --color-gold-tint-strong: rgba(212, 175, 106, 0.16);
+
+  --color-rule: rgba(212, 175, 106, 0.22);
+  --color-rule-strong: rgba(212, 175, 106, 0.5);
+  --color-rule-subtle: rgba(244, 239, 230, 0.1);
+
+  --color-danger: #e2746a;
+  --color-success: #6ec091;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@theme inline {
+  --color-obsidian: var(--color-obsidian);
+  --color-obsidian-deep: var(--color-obsidian-deep);
+  --color-basalt: var(--color-basalt);
+  --color-graphite: var(--color-graphite);
+  --color-graphite-hover: var(--color-graphite-hover);
+
+  --color-alabaster: var(--color-alabaster);
+  --color-stone: var(--color-stone);
+  --color-stone-dim: var(--color-stone-dim);
+
+  --color-gold: var(--color-gold);
+  --color-gold-bright: var(--color-gold-bright);
+  --color-gold-muted: var(--color-gold-muted);
+  --color-gold-tint: var(--color-gold-tint);
+  --color-gold-tint-strong: var(--color-gold-tint-strong);
+
+  --color-rule: var(--color-rule);
+  --color-rule-strong: var(--color-rule-strong);
+  --color-rule-subtle: var(--color-rule-subtle);
+
+  --color-danger: var(--color-danger);
+  --color-success: var(--color-success);
+
+  --font-display: var(--font-bodoni), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-hanken), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-obsidian);
+    color: var(--color-alabaster);
+    overflow-x: clip;
+    scroll-behavior: smooth;
+    color-scheme: dark;
+    scrollbar-color: var(--color-gold-muted) var(--color-obsidian-deep);
+    scrollbar-width: thin;
+  }
+
+  body {
+    background-color: var(--color-obsidian);
+    color: var(--color-alabaster);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    caret-color: var(--color-gold-bright);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-style: normal;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+
+  a,
+  button {
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+  }
+
+  ::selection {
+    background-color: var(--color-gold);
+    color: var(--color-obsidian-deep);
+  }
+
+  ::-moz-selection {
+    background-color: var(--color-gold);
+    color: var(--color-obsidian-deep);
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-obsidian-deep);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-gold-muted);
+    border: 2px solid var(--color-obsidian-deep);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-gold);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-bright);
+    outline-offset: 3px;
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.pressable {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 180ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    color 180ms var(--ease-out);
+}
+
+.pressable:active {
+  transform: scale(0.97);
+}
+
+.hairline-gold {
+  border-color: var(--color-rule);
+}
+
+.folio-void {
+  background-color: var(--color-obsidian-deep);
+  border-top: 1px solid var(--color-rule);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.specimen-image {
+  transition: transform 620ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .specimen-card:hover .specimen-image {
+    transform: scale(1.035);
+  }
+}
+
+.specimen-stage-enter {
+  animation: specimenFade 280ms var(--ease-out) both;
+}
+
+@keyframes specimenFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .specimen-stage-enter {
+    animation: specimenOpacityOnly 160ms ease both;
+  }
+
+  .specimen-image,
+  .pressable {
+    transition-duration: 120ms !important;
+  }
+
+  .specimen-card:hover .specimen-image,
+  .pressable:active {
+    transform: none !important;
+  }
+}
+
+@keyframes specimenOpacityOnly {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Sovereign Prism — Real GPU-Accelerated 3D Amber-Gold Optical Glass Cube */
+.prism-scene {
+  --cube-size: 164px;
+  --cube-half: 82px;
+  width: 240px;
+  height: 215px;
+  perspective: 950px;
+}
+
+@media (min-width: 640px) {
+  .prism-scene {
+    --cube-size: 192px;
+    --cube-half: 96px;
+    width: 280px;
+    height: 245px;
+  }
+}
+
+.prism-floor-caustic {
+  position: absolute;
+  bottom: 4px;
+  width: 250px;
+  height: 62px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(230, 188, 98, 0.46) 0%,
+    rgba(168, 108, 36, 0.22) 48%,
+    rgba(5, 5, 7, 0) 78%
+  );
+  filter: blur(14px);
+}
+
+.prism-cube {
+  position: relative;
+  width: var(--cube-size);
+  height: var(--cube-size);
+  transform-style: preserve-3d;
+  transform: rotateX(-13deg) rotateY(-26deg);
+  will-change: transform;
+}
+
+.prism-face {
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid rgba(235, 206, 142, 0.65);
+  background: linear-gradient(
+    145deg,
+    rgba(235, 206, 142, 0.17) 0%,
+    rgba(138, 92, 34, 0.08) 38%,
+    rgba(10, 8, 7, 0.28) 72%,
+    rgba(212, 175, 106, 0.22) 100%
+  );
+  box-shadow:
+    inset 0 0 24px rgba(212, 175, 106, 0.18),
+    inset 0 1px 0 rgba(250, 232, 184, 0.5);
+  backface-visibility: visible;
+}
+
+.prism-front {
+  transform: translateZ(var(--cube-half));
+}
+
+.prism-back {
+  transform: rotateY(180deg) translateZ(var(--cube-half));
+}
+
+.prism-right {
+  transform: rotateY(90deg) translateZ(var(--cube-half));
+}
+
+.prism-left {
+  transform: rotateY(-90deg) translateZ(var(--cube-half));
+}
+
+.prism-top {
+  transform: rotateX(90deg) translateZ(var(--cube-half));
+  background: linear-gradient(
+    135deg,
+    rgba(244, 220, 165, 0.26) 0%,
+    rgba(92, 62, 22, 0.12) 55%,
+    rgba(212, 175, 106, 0.2) 100%
+  );
+}
+
+.prism-bottom {
+  transform: rotateX(-90deg) translateZ(var(--cube-half));
+  background: radial-gradient(
+    circle at center,
+    rgba(230, 199, 133, 0.42) 0%,
+    rgba(116, 74, 24, 0.22) 60%,
+    rgba(20, 14, 10, 0.48) 100%
+  );
+}
+
+.prism-pedestal-top {
+  position: absolute;
+  left: 14%;
+  top: 14%;
+  width: 72%;
+  height: 72%;
+  border: 1px solid rgba(235, 206, 142, 0.65);
+  background: linear-gradient(
+    135deg,
+    rgba(235, 206, 142, 0.48) 0%,
+    rgba(154, 121, 59, 0.28) 55%,
+    rgba(72, 48, 18, 0.42) 100%
+  );
+  transform: translateY(calc(var(--cube-half) - 18px)) rotateX(90deg);
+}
+
+.prism-logo-plane {
+  position: absolute;
+  inset: 12%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+}
+
+.prism-logo-plane-a {
+  transform: translateY(-6px) translateZ(0px);
+}
+
+.prism-logo-plane-b {
+  transform: translateY(-6px) rotateY(90deg);
+}
+
+.prism-logo-img {
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 14px rgba(230, 199, 133, 0.55));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prism-cube {
+    transform: rotateX(-13deg) rotateY(-26deg) !important;
+  }
+}
+
+/* Liquid Glass & Golden Aurora Edition (strictly Obsidian & Gold light fields) */
+.aurora-gold-mesh {
+  background:
+    radial-gradient(ellipse 46% 38% at 18% 22%, rgba(212, 175, 106, 0.22) 0%, rgba(5, 5, 7, 0) 70%),
+    radial-gradient(ellipse 42% 36% at 84% 18%, rgba(230, 199, 133, 0.16) 0%, rgba(5, 5, 7, 0) 68%),
+    radial-gradient(ellipse 52% 40% at 52% 76%, rgba(154, 121, 59, 0.14) 0%, rgba(5, 5, 7, 0) 72%),
+    var(--color-obsidian-deep);
+}
+
+.liquid-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(24, 24, 28, 0.72) 0%,
+    rgba(11, 11, 14, 0.78) 62%,
+    rgba(212, 175, 106, 0.08) 100%
+  );
+  backdrop-filter: blur(20px) saturate(135%);
+  -webkit-backdrop-filter: blur(20px) saturate(135%);
+  box-shadow: inset 0 1px 0 rgba(230, 199, 133, 0.34);
+}
+
+/* High-contrast Soft UI Evolution / Tactile Clay-Obsidian buttons & tiles */
+.soft-ui-gold {
+  background: linear-gradient(150deg, #1b1b20 0%, #101013 100%);
+  border: 1px solid rgba(212, 175, 106, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(230, 199, 133, 0.22),
+    inset 0 -2px 4px rgba(5, 5, 7, 0.72);
+}
+
+.soft-ui-gold:hover {
+  border-color: var(--color-gold);
+}
+
+/* Gold Neobrutalism & Bauhaus Constructivism — hard offset blocks strictly scoped to /bauhaus */
+.brutal-gold {
+  box-shadow: 5px 5px 0 var(--color-gold);
+}
+
+.brutal-gold-sm {
+  box-shadow: 3px 3px 0 var(--color-gold-muted);
+}
+
+/* HAE Studio OS — Tactile Skeuomorphic Brushed-Obsidian Window Chrome */
+.os-desktop-surface {
+  background: radial-gradient(
+    ellipse 62% 54% at 50% 35%,
+    rgba(212, 175, 106, 0.08) 0%,
+    rgba(9, 9, 11, 0.96) 65%,
+    var(--color-obsidian-deep) 100%
+  );
+}
+
+.os-window-surface {
+  background: linear-gradient(180deg, #16161b 0%, #0d0d10 100%);
+  box-shadow: inset 0 1px 0 rgba(230, 199, 133, 0.28);
+}
+
+.os-titlebar-metal {
+  background: linear-gradient(180deg, #212127 0%, #141418 100%);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+/* 3D Spatial & Studio Desk kinetic typography ticker */
+@keyframes kineticScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.kinetic-track {
+  display: flex;
+  width: max-content;
+  animation: kineticScroll 34s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kinetic-track {
+    animation: none;
+  }
+}

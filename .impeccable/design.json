@@ -1,0 +1,512 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T16:10:00Z",
+  "title": "Design System: HAE Services",
+  "extensions": {
+    "colorMeta": {
+      "gold": {
+        "role": "primary",
+        "displayName": "Brushed Sovereign Gold",
+        "canonical": "oklch(77.2% 0.0976 82)",
+        "tonalRamp": [
+          "oklch(15% 0.0410 82)",
+          "oklch(27% 0.0634 82)",
+          "oklch(39% 0.0830 82)",
+          "oklch(51% 0.0976 82)",
+          "oklch(63% 0.0937 82)",
+          "oklch(75% 0.0761 82)",
+          "oklch(86% 0.0488 82)",
+          "oklch(95% 0.0234 82)"
+        ]
+      },
+      "gold-bright": {
+        "role": "primary",
+        "displayName": "Warm Champagne Gold",
+        "canonical": "oklch(84.1% 0.0911 85.4)",
+        "tonalRamp": [
+          "oklch(15% 0.0383 85.4)",
+          "oklch(27% 0.0592 85.4)",
+          "oklch(39% 0.0774 85.4)",
+          "oklch(51% 0.0911 85.4)",
+          "oklch(63% 0.0875 85.4)",
+          "oklch(75% 0.0711 85.4)",
+          "oklch(86% 0.0456 85.4)",
+          "oklch(95% 0.0219 85.4)"
+        ]
+      },
+      "gold-muted": {
+        "role": "primary",
+        "displayName": "Antique Brass",
+        "canonical": "oklch(59.5% 0.09 81.3)",
+        "tonalRamp": [
+          "oklch(15% 0.0378 81.3)",
+          "oklch(27% 0.0585 81.3)",
+          "oklch(39% 0.0765 81.3)",
+          "oklch(51% 0.0900 81.3)",
+          "oklch(63% 0.0864 81.3)",
+          "oklch(75% 0.0702 81.3)",
+          "oklch(86% 0.0450 81.3)",
+          "oklch(95% 0.0216 81.3)"
+        ]
+      },
+      "gold-tint": {
+        "role": "primary",
+        "displayName": "Sovereign Gold Tint",
+        "canonical": "oklch(77.2% 0.0976 82 / 0.08)",
+        "tonalRamp": [
+          "oklch(15% 0.0410 82)",
+          "oklch(27% 0.0634 82)",
+          "oklch(39% 0.0830 82)",
+          "oklch(51% 0.0976 82)",
+          "oklch(63% 0.0937 82)",
+          "oklch(75% 0.0761 82)",
+          "oklch(86% 0.0488 82)",
+          "oklch(95% 0.0234 82)"
+        ]
+      },
+      "obsidian": {
+        "role": "neutral",
+        "displayName": "Matte Obsidian",
+        "canonical": "oklch(14.1% 0.0044 285.8)",
+        "tonalRamp": [
+          "oklch(15% 0.0018 285.8)",
+          "oklch(27% 0.0029 285.8)",
+          "oklch(39% 0.0037 285.8)",
+          "oklch(51% 0.0044 285.8)",
+          "oklch(63% 0.0042 285.8)",
+          "oklch(75% 0.0034 285.8)",
+          "oklch(86% 0.0022 285.8)",
+          "oklch(95% 0.0011 285.8)"
+        ]
+      },
+      "obsidian-deep": {
+        "role": "neutral",
+        "displayName": "Deep Obsidian Void",
+        "canonical": "oklch(11.6% 0.0062 285.4)",
+        "tonalRamp": [
+          "oklch(15% 0.0026 285.4)",
+          "oklch(27% 0.0040 285.4)",
+          "oklch(39% 0.0053 285.4)",
+          "oklch(51% 0.0062 285.4)",
+          "oklch(63% 0.0060 285.4)",
+          "oklch(75% 0.0048 285.4)",
+          "oklch(86% 0.0031 285.4)",
+          "oklch(95% 0.0015 285.4)"
+        ]
+      },
+      "basalt": {
+        "role": "neutral",
+        "displayName": "Smoked Basalt",
+        "canonical": "oklch(17.9% 0.0061 285.8)",
+        "tonalRamp": [
+          "oklch(15% 0.0026 285.8)",
+          "oklch(27% 0.0040 285.8)",
+          "oklch(39% 0.0052 285.8)",
+          "oklch(51% 0.0061 285.8)",
+          "oklch(63% 0.0059 285.8)",
+          "oklch(75% 0.0048 285.8)",
+          "oklch(86% 0.0031 285.8)",
+          "oklch(95% 0.0015 285.8)"
+        ]
+      },
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Honed Graphite",
+        "canonical": "oklch(21.1% 0.0078 285.7)",
+        "tonalRamp": [
+          "oklch(15% 0.0033 285.7)",
+          "oklch(27% 0.0051 285.7)",
+          "oklch(39% 0.0066 285.7)",
+          "oklch(51% 0.0078 285.7)",
+          "oklch(63% 0.0075 285.7)",
+          "oklch(75% 0.0061 285.7)",
+          "oklch(86% 0.0039 285.7)",
+          "oklch(95% 0.0019 285.7)"
+        ]
+      },
+      "alabaster": {
+        "role": "neutral",
+        "displayName": "Warm Alabaster",
+        "canonical": "oklch(95.4% 0.0131 82.4)",
+        "tonalRamp": [
+          "oklch(15% 0.0055 82.4)",
+          "oklch(27% 0.0085 82.4)",
+          "oklch(39% 0.0111 82.4)",
+          "oklch(51% 0.0131 82.4)",
+          "oklch(63% 0.0126 82.4)",
+          "oklch(75% 0.0102 82.4)",
+          "oklch(86% 0.0066 82.4)",
+          "oklch(95% 0.0031 82.4)"
+        ]
+      },
+      "stone": {
+        "role": "neutral",
+        "displayName": "Warm Stone",
+        "canonical": "oklch(74.2% 0.0169 73.6)",
+        "tonalRamp": [
+          "oklch(15% 0.0071 73.6)",
+          "oklch(27% 0.0110 73.6)",
+          "oklch(39% 0.0144 73.6)",
+          "oklch(51% 0.0169 73.6)",
+          "oklch(63% 0.0162 73.6)",
+          "oklch(75% 0.0132 73.6)",
+          "oklch(86% 0.0084 73.6)",
+          "oklch(95% 0.0041 73.6)"
+        ]
+      },
+      "stone-dim": {
+        "role": "neutral",
+        "displayName": "Muted Stone",
+        "canonical": "oklch(61.1% 0.0177 73.6)",
+        "tonalRamp": [
+          "oklch(15% 0.0074 73.6)",
+          "oklch(27% 0.0115 73.6)",
+          "oklch(39% 0.0150 73.6)",
+          "oklch(51% 0.0177 73.6)",
+          "oklch(63% 0.0170 73.6)",
+          "oklch(75% 0.0138 73.6)",
+          "oklch(86% 0.0089 73.6)",
+          "oklch(95% 0.0042 73.6)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Gold Architectural Hairline",
+        "canonical": "oklch(77.2% 0.0976 82 / 0.22)",
+        "tonalRamp": [
+          "oklch(15% 0.0410 82)",
+          "oklch(27% 0.0634 82)",
+          "oklch(39% 0.0830 82)",
+          "oklch(51% 0.0976 82)",
+          "oklch(63% 0.0937 82)",
+          "oklch(75% 0.0761 82)",
+          "oklch(86% 0.0488 82)",
+          "oklch(95% 0.0234 82)"
+        ]
+      },
+      "rule-subtle": {
+        "role": "neutral",
+        "displayName": "Subtle Alabaster Rule",
+        "canonical": "oklch(95.4% 0.0131 82.4 / 0.1)",
+        "tonalRamp": [
+          "oklch(15% 0.0055 82.4)",
+          "oklch(27% 0.0085 82.4)",
+          "oklch(39% 0.0111 82.4)",
+          "oklch(51% 0.0131 82.4)",
+          "oklch(63% 0.0126 82.4)",
+          "oklch(75% 0.0102 82.4)",
+          "oklch(86% 0.0066 82.4)",
+          "oklch(95% 0.0031 82.4)"
+        ]
+      },
+      "danger": {
+        "role": "semantic",
+        "displayName": "Muted Coral Danger",
+        "canonical": "oklch(68.3% 0.1386 26.7)",
+        "tonalRamp": [
+          "oklch(15% 0.0582 26.7)",
+          "oklch(27% 0.0901 26.7)",
+          "oklch(39% 0.1178 26.7)",
+          "oklch(51% 0.1386 26.7)",
+          "oklch(63% 0.1331 26.7)",
+          "oklch(75% 0.1081 26.7)",
+          "oklch(86% 0.0693 26.7)",
+          "oklch(95% 0.0333 26.7)"
+        ]
+      },
+      "success": {
+        "role": "semantic",
+        "displayName": "Mineral Sage Success",
+        "canonical": "oklch(74.2% 0.1064 157.4)",
+        "tonalRamp": [
+          "oklch(15% 0.0447 157.4)",
+          "oklch(27% 0.0692 157.4)",
+          "oklch(39% 0.0904 157.4)",
+          "oklch(51% 0.1064 157.4)",
+          "oklch(63% 0.1021 157.4)",
+          "oklch(75% 0.0830 157.4)",
+          "oklch(86% 0.0532 157.4)",
+          "oklch(95% 0.0255 157.4)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display — Editorial Folio",
+        "purpose": "Upright roman Bodoni Moda hero statement on `/` and dedicated `/works/[slug]` case study headers."
+      },
+      "display-prism": {
+        "displayName": "Display — Sovereign Prism",
+        "purpose": "Tight semibold Hanken Grotesk centered hero headline inside Edition II's monolith vessel."
+      },
+      "headline": {
+        "displayName": "Headline — Editorial Folio",
+        "purpose": "Major editorial section titles (Selected Works, Seven Disciplines, How Commissions Move, Begin a Commission)."
+      },
+      "headline-prism": {
+        "displayName": "Headline — Sovereign Prism",
+        "purpose": "Medium-weight geometric sans vessel headers inside Edition II (`/prism`)."
+      },
+      "title": {
+        "displayName": "Title — Editorial Folio",
+        "purpose": "Card titles, capability ledger headings, method stages, and slide-over dossier headings in Edition I."
+      },
+      "title-prism": {
+        "displayName": "Title — Sovereign Prism",
+        "purpose": "Showcase plate headings, discipline sheet titles, and process stage headers in Edition II."
+      },
+      "body": {
+        "displayName": "Body Lead",
+        "purpose": "Opening positioning statements, discipline summaries, and case study lead copy (46ch–64ch measure)."
+      },
+      "body-sm": {
+        "displayName": "Body Compact",
+        "purpose": "Card summaries, process stage descriptions, deliverable bullets, and Commission Composer form inputs."
+      },
+      "label": {
+        "displayName": "Interactive Label",
+        "purpose": "Buttons, navigation links, edition switcher segments, filter chips, and 7-discipline bridge tabs."
+      },
+      "mono-spec": {
+        "displayName": "Mono Technical Index",
+        "purpose": "Tabular plate numbers (PLATE 01), Roman indices (I / VII), stage counters, and specimen disclosures."
+      }
+    },
+    "shadows": [
+      {
+        "name": "elevation-flat",
+        "value": "none",
+        "purpose": "Default resting state for all UI cards, buttons, inputs, and vessels; depth relies strictly on mineral surface stepping and 1px hairlines."
+      },
+      {
+        "name": "focus-ring",
+        "value": "0 0 0 2px #e6c785",
+        "purpose": "High-contrast keyboard :focus-visible ring (implemented via outline: 2px solid var(--color-gold-bright); outline-offset: 3px)."
+      },
+      {
+        "name": "prism-glass-inset",
+        "value": "inset 0 0 24px rgba(212, 175, 106, 0.18), inset 0 1px 0 rgba(250, 232, 184, 0.5)",
+        "purpose": "Internal smoked-glass refraction and specular top bevel on all six faces of Edition II's 3D optical cube."
+      },
+      {
+        "name": "prism-logo-glow",
+        "value": "0 0 14px rgba(230, 199, 133, 0.55)",
+        "purpose": "Drop-shadow optical illumination cast around the suspended HAE emblem inside the 3D crystal cube."
+      },
+      {
+        "name": "prism-floor-caustic",
+        "value": "0 0 28px rgba(230, 188, 98, 0.36)",
+        "purpose": "Warm amber caustic light pool (radial gradient with 14px blur) projected beneath the 3D crystal cube onto the obsidian hero floor."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Primary exponential ease-out curve for buttons, specimen stage swaps, and photographic hover zoom (--ease-out)."
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(0.77, 0, 0.175, 1)",
+        "purpose": "Symmetrical architectural transition curve reserved for structural state shifts (--ease-in-out)."
+      },
+      {
+        "name": "ease-drawer",
+        "value": "cubic-bezier(0.32, 0.72, 0, 1)",
+        "purpose": "Decelerated sheet curve for overlay and case study drawer reveals (--ease-drawer)."
+      },
+      {
+        "name": "duration-press",
+        "value": "160ms",
+        "purpose": "Tactile active compression (.pressable:active scales gently to 0.97; disabled under prefers-reduced-motion)."
+      },
+      {
+        "name": "duration-control",
+        "value": "180ms",
+        "purpose": "Color, fill, and hairline border transitions across buttons, tabs, filter chips, and inputs."
+      },
+      {
+        "name": "duration-stage",
+        "value": "280ms",
+        "purpose": "Specimen stage and discipline sheet entrance (specimenFade: translateY(6px) scale(0.985) to resting)."
+      },
+      {
+        "name": "duration-image-hover",
+        "value": "620ms",
+        "purpose": "Restrained photographic zoom (scale(1.035)) on .specimen-card:hover gated to fine pointer devices."
+      },
+      {
+        "name": "duration-plate-reveal",
+        "value": "720ms",
+        "purpose": "GSAP ScrollTrigger power3.out entrance on .reveal-plate (y: 18 to 0, opacity 0.92 to 1, triggered once at 90% viewport)."
+      },
+      {
+        "name": "lenis-scroll",
+        "value": "lerp 0.1 / 1.1s",
+        "purpose": "Smooth wheel inertia synchronized to GSAP ticker via SmoothScrollProvider; bypassed under prefers-reduced-motion."
+      },
+      {
+        "name": "prism-cube-orbit",
+        "value": "0.28deg/frame (lerp 0.055)",
+        "purpose": "Continuous 3D crystal cube yaw rotation with damped cursor tilt; freezes to rotateX(-13deg) rotateY(-26deg) under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      },
+      {
+        "name": "container-max",
+        "value": "1440px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary & Secondary Actions — Editorial Folio",
+      "kind": "button",
+      "refersTo": "button-primary-folio",
+      "description": "Edition I's sharp 0px brushed-gold conversion plate paired with its hairline ghost companion.",
+      "html": "<div class=\"ds-folio-btn-row\"><button type=\"button\" class=\"ds-btn-folio-primary\"><span>Start a Project Brief</span><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></button><a href=\"#works\" class=\"ds-btn-folio-secondary\"><span>Explore Selected Works</span><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a></div>",
+      "css": ".ds-folio-btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; } .ds-btn-folio-primary { display: inline-flex; align-items: center; gap: 10px; padding: 16px 28px; border: 0; border-radius: 0; background: var(--color-gold, #d4af6a); color: var(--color-obsidian-deep, #050507); font-family: var(--font-sans, \"Hanken Grotesk\", system-ui, sans-serif); font-size: 14px; font-weight: 600; line-height: 1.25; white-space: nowrap; cursor: pointer; transition: transform 160ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), background-color 180ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-btn-folio-primary:hover { background: var(--color-gold-bright, #e6c785); } .ds-btn-folio-primary:active { transform: scale(0.97); } .ds-btn-folio-primary:focus-visible { outline: 2px solid var(--color-gold-bright, #e6c785); outline-offset: 3px; } .ds-btn-folio-secondary { display: inline-flex; align-items: center; gap: 8px; padding: 16px 24px; border: 1px solid var(--color-rule, rgba(212, 175, 106, 0.22)); border-radius: 0; background: transparent; color: var(--color-alabaster, #f4efe6); font-family: var(--font-sans, \"Hanken Grotesk\", system-ui, sans-serif); font-size: 14px; font-weight: 500; line-height: 1.25; text-decoration: none; white-space: nowrap; cursor: pointer; transition: transform 160ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), background-color 180ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), border-color 180ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-btn-folio-secondary svg { color: var(--color-gold, #d4af6a); } .ds-btn-folio-secondary:hover { border-color: var(--color-gold, #d4af6a); background: var(--color-gold-tint, rgba(212, 175, 106, 0.08)); } .ds-btn-folio-secondary:active { transform: scale(0.97); } .ds-btn-folio-secondary:focus-visible { outline: 2px solid var(--color-gold-bright, #e6c785); outline-offset: 3px; }"
+    },
+    {
+      "name": "Primary & Secondary Pill Actions — Sovereign Prism",
+      "kind": "button",
+      "refersTo": "button-primary-prism",
+      "description": "Edition II's full-pill brushed-gold primary CTA alongside its smoked deep-obsidian glass companion.",
+      "html": "<div class=\"ds-prism-btn-row\"><button type=\"button\" class=\"ds-btn-prism-primary\"><span>Start Your Project</span><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></button><a href=\"#works\" class=\"ds-btn-prism-secondary\"><span>Explore Selected Work</span><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m7 7 10 10\"/><path d=\"M17 7v10H7\"/></svg></a></div>",
+      "css": ".ds-prism-btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; } .ds-btn-prism-primary { display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; border: 0; border-radius: 9999px; background: var(--color-gold, #d4af6a); color: var(--color-obsidian-deep, #050507); font-family: var(--font-sans, \"Hanken Grotesk\", system-ui, sans-serif); font-size: 14px; font-weight: 600; line-height: 1.25; white-space: nowrap; cursor: pointer; transition: transform 160ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), background-color 180ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-btn-prism-primary:hover { background: var(--color-gold-bright, #e6c785); } .ds-btn-prism-primary:active { transform: scale(0.97); } .ds-btn-prism-primary:focus-visible { outline: 2px solid var(--color-gold-bright, #e6c785); outline-offset: 3px; } .ds-btn-prism-secondary { display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; border: 1px solid rgba(212, 175, 106, 0.45); border-radius: 9999px; background: rgba(5, 5, 7, 0.85); color: var(--color-alabaster, #f4efe6); backdrop-filter: blur(12px); font-family: var(--font-sans, \"Hanken Grotesk\", system-ui, sans-serif); font-size: 14px; font-weight: 500; line-height: 1.25; text-decoration: none; white-space: nowrap; cursor: pointer; transition: transform 160ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), background-color 180ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), border-color 180ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-btn-prism-secondary svg { color: var(--color-gold, #d4af6a); } .ds-btn-prism-secondary:hover { border-color: var(--color-gold-bright, #e6c785); background: var(--color-gold-tint, rgba(212, 175, 106, 0.08)); } .ds-btn-prism-secondary:active { transform: scale(0.97); } .ds-btn-prism-secondary:focus-visible { outline: 2px solid var(--color-gold-bright, #e6c785); outline-offset: 3px; }"
+    },
+    {
+      "name": "Discipline Filter Chips — Folio & Prism",
+      "kind": "chip",
+      "refersTo": "chip-filter-folio",
+      "description": "Sharp Edition I inverted-gold filter bar contrasted with Edition II's translucent gold-wash pill tabs.",
+      "html": "<div class=\"ds-chip-stack\"><div class=\"ds-chip-row\" role=\"group\" aria-label=\"Editorial Folio filters\"><button type=\"button\" class=\"ds-chip-folio ds-chip-folio-active\" aria-pressed=\"true\">All Disciplines (7)</button><button type=\"button\" class=\"ds-chip-folio\" aria-pressed=\"false\">eBooks</button><button type=\"button\" class=\"ds-chip-folio\" aria-pressed=\"false\">Web Apps</button><button type=\"button\" class=\"ds-chip-folio\" aria-pressed=\"false\">Branding</button></div><div class=\"ds-chip-row\" role=\"group\" aria-label=\"Sovereign Prism filters\"><button type=\"button\" class=\"ds-chip-prism ds-chip-prism-active\" aria-pressed=\"true\">All (7)</button><button type=\"button\" class=\"ds-chip-prism\" aria-pressed=\"false\">eBooks</button><button type=\"button\" class=\"ds-chip-prism\" aria-pressed=\"false\">Web Apps</button><button type=\"button\" class=\"ds-chip-prism\" aria-pressed=\"false\">Branding</button></div></div>",
+      "css": ".ds-chip-stack { display: flex; flex-direction: column; gap: 14px; } .ds-chip-row { display: flex; flex-wrap: wrap; gap: 8px; } .ds-chip-folio { padding: 8px 16px; border: 1px solid var(--color-rule-subtle, rgba(244, 239, 230, 0.1)); border-radius: 0; background: var(--color-basalt, #111114); color: var(--color-stone, #b2aaa0); font-family: var(--font-sans, \"Hanken Grotesk\", system-ui, sans-serif); font-size: 13px; font-weight: 500; cursor: pointer; transition: transform 160ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), border-color 180ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), color 180ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-chip-folio:hover { border-color: var(--color-gold, #d4af6a); color: var(--color-alabaster, #f4efe6); } .ds-chip-folio:active { transform: scale(0.97); } .ds-chip-folio:focus-visible { outline: 2px solid var(--color-gold-bright, #e6c785); outline-offset: 3px; } .ds-chip-folio-active { border-color: var(--color-gold, #d4af6a); background: var(--color-gold, #d4af6a); color: var(--color-obsidian-deep, #050507); font-weight: 600; } .ds-chip-folio-active:hover { background: var(--color-gold-bright, #e6c785); color: var(--color-obsidian-deep, #050507); } .ds-chip-prism { padding: 8px 16px; border: 1px solid transparent; border-radius: 9999px; background: transparent; color: var(--color-stone, #b2aaa0); font-family: var(--font-sans, \"Hanken Grotesk\", system-ui, sans-serif); font-size: 12px; font-weight: 500; cursor: pointer; transition: transform 160ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), border-color 180ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), color 180ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-chip-prism:hover { border-color: var(--color-rule-subtle, rgba(244, 239, 230, 0.1)); color: var(--color-alabaster, #f4efe6); } .ds-chip-prism:active { transform: scale(0.97); } .ds-chip-prism:focus-visible { outline: 2px solid var(--color-gold-bright, #e6c785); outline-offset: 3px; } .ds-chip-prism-active { border-color: var(--color-gold, #d4af6a); background: rgba(212, 175, 106, 0.15); color: var(--color-gold-bright, #e6c785); font-weight: 600; }"
+    },
+    {
+      "name": "Commission Brief Input Field",
+      "kind": "input",
+      "refersTo": "input-folio",
+      "description": "Deep obsidian brief input with gold architectural hairline, champagne focus border shift, and muted coral validation.",
+      "html": "<div class=\"ds-field-grid\"><div class=\"ds-field\"><label class=\"ds-field-label\" for=\"ds-email-folio\">Work Email (Folio 0px)</label><input id=\"ds-email-folio\" type=\"email\" class=\"ds-input-folio\" placeholder=\"amina@company.com\" value=\"amina@meridianpress.io\" /></div><div class=\"ds-field\"><label class=\"ds-field-label\" for=\"ds-email-prism\">Work Email (Prism 12px — Error)</label><input id=\"ds-email-prism\" type=\"email\" class=\"ds-input-prism\" placeholder=\"amina@company.com\" aria-invalid=\"true\" /><p role=\"alert\" class=\"ds-field-error\">Enter a valid work or personal email so we can reply directly.</p></div></div>",
+      "css": ".ds-field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; width: 100%; max-width: 560px; } .ds-field { display: flex; flex-direction: column; gap: 8px; } .ds-field-label { color: var(--color-alabaster, #f4efe6); font-family: var(--font-sans, \"Hanken Grotesk\", system-ui, sans-serif); font-size: 14px; font-weight: 500; } .ds-input-folio, .ds-input-prism { width: 100%; padding: 12px 14px; border: 1px solid var(--color-rule, rgba(212, 175, 106, 0.22)); background: var(--color-obsidian-deep, #050507); color: var(--color-alabaster, #f4efe6); caret-color: var(--color-gold-bright, #e6c785); font-family: var(--font-sans, \"Hanken Grotesk\", system-ui, sans-serif); font-size: 14px; line-height: 1.5; transition: border-color 180ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-input-folio { border-radius: 0; } .ds-input-prism { border-radius: 12px; } .ds-input-folio::placeholder, .ds-input-prism::placeholder { color: var(--color-stone-dim, #8a8278); } .ds-input-folio:hover, .ds-input-prism:hover { border-color: rgba(212, 175, 106, 0.48); } .ds-input-folio:focus-visible, .ds-input-prism:focus-visible { outline: none; border-color: var(--color-gold-bright, #e6c785); } .ds-input-prism[aria-invalid=\"true\"] { border-color: var(--color-danger, #e2746a); } .ds-field-error { margin: 0; color: var(--color-danger, #e2746a); font-family: var(--font-sans, \"Hanken Grotesk\", system-ui, sans-serif); font-size: 12px; line-height: 1.45; }"
+    },
+    {
+      "name": "Floating Prism Header & Edition Switcher",
+      "kind": "nav",
+      "refersTo": "header-prism",
+      "description": "Edition II's 68px 18px-rounded translucent basalt navigation bar with HAE monogram, live Folio | Prism pill switcher, and gold CTA.",
+      "html": "<header class=\"ds-prism-nav\"><a href=\"#top\" class=\"ds-prism-brand\"><span class=\"ds-prism-mark\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 36 36\" fill=\"none\" aria-hidden=\"true\"><path d=\"M11 10V26M18 10V26M11 18H18M21.5 10H24.3C25.8 10 26.8 11 26.8 12.5C26.8 14 25.8 15 24.3 15H21.5M21.5 10V26M21.5 15H24.8C26.4 15 27.5 16 27.5 17.7C27.5 19.4 26.4 20.5 24.8 20.5H21.5M21.5 26H27\" stroke=\"#d4af6a\" stroke-width=\"1.8\" stroke-linecap=\"square\"/></svg></span><span class=\"ds-prism-wordmark\">HAE Services</span></a><nav class=\"ds-prism-links\" aria-label=\"Primary\"><a href=\"#works\">Work</a><a href=\"#disciplines\">Disciplines</a><a href=\"#method\">Method</a><a href=\"#commission\">Commission</a></nav><div class=\"ds-prism-controls\"><div class=\"ds-switcher\" role=\"group\" aria-label=\"Switch edition\"><a href=\"#folio\" class=\"ds-switcher-opt\">Folio</a><span class=\"ds-switcher-opt ds-switcher-active\" aria-current=\"page\">Prism</span></div><button type=\"button\" class=\"ds-prism-nav-cta\"><span>Start a Project</span><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></button></div></header>",
+      "css": ".ds-prism-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; padding: 10px 20px; border: 1px solid var(--color-rule, rgba(212, 175, 106, 0.22)); border-radius: 18px; background: rgba(17, 17, 20, 0.92); backdrop-filter: blur(12px); font-family: var(--font-sans, \"Hanken Grotesk\", system-ui, sans-serif); } .ds-prism-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--color-alabaster, #f4efe6); text-decoration: none; } .ds-prism-mark { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 1px solid rgba(212, 175, 106, 0.45); border-radius: 9999px; background: var(--color-obsidian-deep, #050507); } .ds-prism-wordmark { font-size: 16px; font-weight: 600; letter-spacing: -0.015em; white-space: nowrap; } .ds-prism-links { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; } .ds-prism-links a { color: var(--color-stone, #b2aaa0); font-size: 14px; font-weight: 500; text-decoration: none; transition: color 180ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-prism-links a:hover { color: var(--color-gold-bright, #e6c785); } .ds-prism-links a:focus-visible, .ds-prism-brand:focus-visible { outline: 2px solid var(--color-gold-bright, #e6c785); outline-offset: 3px; } .ds-prism-controls { display: flex; align-items: center; gap: 10px; } .ds-switcher { display: inline-flex; align-items: center; padding: 3px; border: 1px solid var(--color-rule, rgba(212, 175, 106, 0.22)); border-radius: 9999px; background: var(--color-obsidian-deep, #050507); } .ds-switcher-opt { padding: 5px 12px; border-radius: 9999px; color: var(--color-stone, #b2aaa0); font-size: 12px; font-weight: 500; text-decoration: none; transition: color 180ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-switcher-opt:hover { color: var(--color-alabaster, #f4efe6); } .ds-switcher-active { background: rgba(212, 175, 106, 0.15); color: var(--color-gold-bright, #e6c785); font-weight: 600; } .ds-prism-nav-cta { display: inline-flex; align-items: center; gap: 6px; padding: 9px 18px; border: 0; border-radius: 9999px; background: var(--color-gold, #d4af6a); color: var(--color-obsidian-deep, #050507); font-size: 13px; font-weight: 600; cursor: pointer; transition: transform 160ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), background-color 180ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-prism-nav-cta:hover { background: var(--color-gold-bright, #e6c785); } .ds-prism-nav-cta:active { transform: scale(0.97); } .ds-prism-nav-cta:focus-visible { outline: 2px solid var(--color-gold-bright, #e6c785); outline-offset: 3px; }"
+    },
+    {
+      "name": "Editorial Specimen Plate Card",
+      "kind": "card",
+      "refersTo": "card-folio",
+      "description": "Sharp 0px smoked-basalt showcase plate with tabular mono metadata, upright Bodoni Moda title, discipline tags, and dossier trigger.",
+      "html": "<article class=\"ds-folio-card\"><div class=\"ds-folio-media\"><svg class=\"ds-folio-art\" viewBox=\"0 0 320 180\" fill=\"none\" aria-hidden=\"true\"><rect width=\"320\" height=\"180\" fill=\"#050507\"/><rect x=\"48\" y=\"28\" width=\"116\" height=\"124\" stroke=\"#d4af6a\" stroke-opacity=\"0.55\" stroke-width=\"1.2\" fill=\"#111114\"/><rect x=\"64\" y=\"44\" width=\"84\" height=\"92\" stroke=\"#d4af6a\" stroke-opacity=\"0.35\" stroke-width=\"1\"/><path d=\"M64 44L148 136M148 44L64 136\" stroke=\"#d4af6a\" stroke-opacity=\"0.28\" stroke-width=\"1\"/><rect x=\"182\" y=\"42\" width=\"92\" height=\"110\" stroke=\"#f4efe6\" stroke-opacity=\"0.16\" stroke-width=\"1\" fill=\"#09090b\"/><path d=\"M196 64H258M196 78H246M196 92H252M196 106H236\" stroke=\"#d4af6a\" stroke-opacity=\"0.4\" stroke-width=\"1.2\"/></svg></div><div class=\"ds-folio-body\"><div class=\"ds-folio-meta\"><span class=\"ds-folio-plate\">PLATE 01 · eBooks</span><span class=\"ds-folio-note\">Illustrative Studio Specimen</span></div><h3 class=\"ds-folio-title\">Meridian Monograph Series</h3><p class=\"ds-folio-summary\">Hardcover monograph typesetting, reflowable EPUB 3 production, and launch flagship built as one edition.</p><div class=\"ds-folio-footer\"><div class=\"ds-folio-tags\"><span>eBooks</span><span>Branding</span><span>Websites</span></div><button type=\"button\" class=\"ds-folio-action\"><span>Inspect Dossier</span><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></button></div></div></article>",
+      "css": ".ds-folio-card { max-width: 440px; border: 1px solid var(--color-rule, rgba(212, 175, 106, 0.22)); border-radius: 0; background: var(--color-basalt, #111114); overflow: hidden; } .ds-folio-media { overflow: hidden; background: var(--color-obsidian-deep, #050507); border-bottom: 1px solid var(--color-rule, rgba(212, 175, 106, 0.22)); } .ds-folio-art { display: block; width: 100%; height: auto; transition: transform 620ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-folio-card:hover .ds-folio-art { transform: scale(1.035); } .ds-folio-body { padding: 24px 28px; } .ds-folio-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-family: var(--font-mono, \"JetBrains Mono\", ui-monospace, monospace); font-variant-numeric: tabular-nums; } .ds-folio-plate { color: var(--color-gold, #d4af6a); font-size: 12px; } .ds-folio-note { color: var(--color-stone-dim, #8a8278); font-size: 11px; } .ds-folio-title { margin: 14px 0 0; color: var(--color-alabaster, #f4efe6); font-family: var(--font-display, \"Bodoni Moda\", Georgia, serif); font-size: 26px; font-weight: 400; font-style: normal; line-height: 1.16; letter-spacing: -0.015em; } .ds-folio-summary { margin: 12px 0 0; color: var(--color-stone, #b2aaa0); font-family: var(--font-sans, \"Hanken Grotesk\", system-ui, sans-serif); font-size: 14px; line-height: 1.65; } .ds-folio-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--color-rule-subtle, rgba(244, 239, 230, 0.1)); } .ds-folio-tags { display: flex; flex-wrap: wrap; gap: 6px; } .ds-folio-tags span { padding: 4px 10px; border: 1px solid var(--color-rule-subtle, rgba(244, 239, 230, 0.1)); background: var(--color-obsidian, #09090b); color: var(--color-stone, #b2aaa0); font-family: var(--font-mono, \"JetBrains Mono\", ui-monospace, monospace); font-size: 11px; } .ds-folio-action { display: inline-flex; align-items: center; gap: 6px; padding: 4px 0; border: 0; background: transparent; color: var(--color-gold, #d4af6a); font-family: var(--font-sans, \"Hanken Grotesk\", system-ui, sans-serif); font-size: 14px; font-weight: 600; cursor: pointer; transition: color 180ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), transform 160ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-folio-action:hover { color: var(--color-gold-bright, #e6c785); } .ds-folio-action:active { transform: scale(0.97); } .ds-folio-action:focus-visible { outline: 2px solid var(--color-gold-bright, #e6c785); outline-offset: 3px; }"
+    },
+    {
+      "name": "7-Discipline Interactive Bridge Rail",
+      "kind": "custom",
+      "refersTo": "bridge-tab-folio",
+      "description": "Edition I's full-width Roman-numeral discipline switcher anchoring the opening viewport and swapping the specimen stage.",
+      "html": "<div class=\"ds-bridge\" role=\"tablist\" aria-label=\"HAE Services disciplines\"><button type=\"button\" role=\"tab\" aria-selected=\"true\" class=\"ds-bridge-cell ds-bridge-active\"><span class=\"ds-bridge-code\">I</span><span class=\"ds-bridge-label\">eBooks</span></button><button type=\"button\" role=\"tab\" aria-selected=\"false\" class=\"ds-bridge-cell\"><span class=\"ds-bridge-code\">II</span><span class=\"ds-bridge-label\">Websites</span></button><button type=\"button\" role=\"tab\" aria-selected=\"false\" class=\"ds-bridge-cell\"><span class=\"ds-bridge-code\">III</span><span class=\"ds-bridge-label\">Web Apps</span></button><button type=\"button\" role=\"tab\" aria-selected=\"false\" class=\"ds-bridge-cell\"><span class=\"ds-bridge-code\">IV</span><span class=\"ds-bridge-label\">Native Apps</span></button><button type=\"button\" role=\"tab\" aria-selected=\"false\" class=\"ds-bridge-cell\"><span class=\"ds-bridge-code\">V</span><span class=\"ds-bridge-label\">SEO</span></button><button type=\"button\" role=\"tab\" aria-selected=\"false\" class=\"ds-bridge-cell\"><span class=\"ds-bridge-code\">VI</span><span class=\"ds-bridge-label\">Branding</span></button><button type=\"button\" role=\"tab\" aria-selected=\"false\" class=\"ds-bridge-cell\"><span class=\"ds-bridge-code\">VII</span><span class=\"ds-bridge-label\">Graphic Design</span></button></div>",
+      "css": ".ds-bridge { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); border-top: 1px solid var(--color-rule, rgba(212, 175, 106, 0.22)); border-bottom: 1px solid var(--color-rule, rgba(212, 175, 106, 0.22)); background: var(--color-obsidian-deep, #050507); } .ds-bridge-cell { display: flex; flex-direction: column; justify-content: space-between; gap: 6px; padding: 16px 18px; border: 0; border-right: 1px solid var(--color-rule-subtle, rgba(244, 239, 230, 0.1)); border-radius: 0; background: var(--color-obsidian-deep, #050507); color: var(--color-alabaster, #f4efe6); text-align: left; cursor: pointer; transition: background-color 180ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)), transform 160ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-bridge-cell:last-child { border-right: 0; } .ds-bridge-cell:hover { background: var(--color-basalt, #111114); } .ds-bridge-cell:active { transform: scale(0.97); } .ds-bridge-cell:focus-visible { outline: 2px solid var(--color-gold-bright, #e6c785); outline-offset: -2px; } .ds-bridge-code { color: var(--color-gold-muted, #9a793b); font-family: var(--font-mono, \"JetBrains Mono\", ui-monospace, monospace); font-size: 11px; font-variant-numeric: tabular-nums; } .ds-bridge-label { font-family: var(--font-sans, \"Hanken Grotesk\", system-ui, sans-serif); font-size: 14px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; } .ds-bridge-active { background: var(--color-gold, #d4af6a); color: var(--color-obsidian-deep, #050507); } .ds-bridge-active:hover { background: var(--color-gold-bright, #e6c785); } .ds-bridge-active .ds-bridge-code { color: rgba(5, 5, 7, 0.75); }"
+    },
+    {
+      "name": "3D Smoked Amber-Gold Glass Prism Cube",
+      "kind": "custom",
+      "refersTo": "card-prism",
+      "description": "Edition II's signature GPU-accelerated 6-face optical glass cube suspending the HAE emblem above a warm amber floor caustic.",
+      "html": "<div class=\"ds-prism-stage\" tabindex=\"0\" aria-label=\"Interactive 3D smoked amber-gold glass logo cube\"><div class=\"ds-prism-caustic\"></div><div class=\"ds-prism-cube\"><div class=\"ds-prism-face ds-pf-front\"></div><div class=\"ds-prism-face ds-pf-back\"></div><div class=\"ds-prism-face ds-pf-right\"></div><div class=\"ds-prism-face ds-pf-left\"></div><div class=\"ds-prism-face ds-pf-top\"></div><div class=\"ds-prism-face ds-pf-bottom\"></div><div class=\"ds-prism-pedestal\"></div><div class=\"ds-prism-emblem\"><svg width=\"68\" height=\"68\" viewBox=\"0 0 36 36\" fill=\"none\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"30\" height=\"30\" stroke=\"#e6c785\" stroke-width=\"1.2\" stroke-opacity=\"0.75\"/><path d=\"M11 10V26M18 10V26M11 18H18M21.5 10H24.3C25.8 10 26.8 11 26.8 12.5C26.8 14 25.8 15 24.3 15H21.5M21.5 10V26M21.5 15H24.8C26.4 15 27.5 16 27.5 17.7C27.5 19.4 26.4 20.5 24.8 20.5H21.5M21.5 26H27\" stroke=\"#e6c785\" stroke-width=\"1.6\" stroke-linecap=\"square\"/></svg></div></div></div>",
+      "css": ".ds-prism-stage { position: relative; display: flex; align-items: center; justify-content: center; width: 240px; height: 215px; border: 1px solid var(--color-rule, rgba(212, 175, 106, 0.22)); border-radius: 24px; background: radial-gradient(ellipse 68% 60% at 50% 34%, rgba(212, 175, 106, 0.16) 0%, rgba(120, 76, 24, 0.08) 44%, #050507 82%); perspective: 950px; cursor: grab; } .ds-prism-stage:focus-visible { outline: 2px solid var(--color-gold-bright, #e6c785); outline-offset: 3px; } .ds-prism-caustic { position: absolute; bottom: 14px; width: 170px; height: 42px; border-radius: 9999px; background: radial-gradient(ellipse at center, rgba(230, 188, 98, 0.46) 0%, rgba(168, 108, 36, 0.22) 48%, rgba(5, 5, 7, 0) 78%); filter: blur(12px); } .ds-prism-cube { position: relative; width: 112px; height: 112px; transform-style: preserve-3d; transform: rotateX(-13deg) rotateY(-26deg); transition: transform 420ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-prism-stage:hover .ds-prism-cube { transform: rotateX(-18deg) rotateY(16deg); } .ds-prism-stage:active .ds-prism-cube { transform: rotateX(-10deg) rotateY(32deg) scale(0.97); } .ds-prism-face { position: absolute; inset: 0; border: 1.5px solid rgba(235, 206, 142, 0.65); background: linear-gradient(145deg, rgba(235, 206, 142, 0.17) 0%, rgba(138, 92, 34, 0.08) 38%, rgba(10, 8, 7, 0.28) 72%, rgba(212, 175, 106, 0.22) 100%); box-shadow: inset 0 0 24px rgba(212, 175, 106, 0.18), inset 0 1px 0 rgba(250, 232, 184, 0.5); } .ds-pf-front { transform: translateZ(56px); } .ds-pf-back { transform: rotateY(180deg) translateZ(56px); } .ds-pf-right { transform: rotateY(90deg) translateZ(56px); } .ds-pf-left { transform: rotateY(-90deg) translateZ(56px); } .ds-pf-top { transform: rotateX(90deg) translateZ(56px); background: linear-gradient(135deg, rgba(244, 220, 165, 0.26) 0%, rgba(92, 62, 22, 0.12) 55%, rgba(212, 175, 106, 0.2) 100%); } .ds-pf-bottom { transform: rotateX(-90deg) translateZ(56px); background: radial-gradient(circle at center, rgba(230, 199, 133, 0.42) 0%, rgba(116, 74, 24, 0.22) 60%, rgba(20, 14, 10, 0.48) 100%); } .ds-prism-pedestal { position: absolute; left: 14%; top: 14%; width: 72%; height: 72%; border: 1px solid rgba(235, 206, 142, 0.65); background: linear-gradient(135deg, rgba(235, 206, 142, 0.48) 0%, rgba(154, 121, 59, 0.28) 55%, rgba(72, 48, 18, 0.42) 100%); transform: translateY(42px) rotateX(90deg); } .ds-prism-emblem { position: absolute; inset: 14%; display: flex; align-items: center; justify-content: center; transform: translateY(-4px); filter: drop-shadow(0 0 14px rgba(230, 199, 133, 0.55)); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Sovereign Collector's House",
+    "overview": "HAE Services presents a multidisciplinary publishing, brand identity, and software engineering house through one locked Obsidian & Sovereign Gold material language. Deep matte volcanic surfaces, brushed sovereign gold hairlines, and warm alabaster ink replace category-default dark agency clichés with museum-grade restraint. Artifacts lead every viewport: book monographs, interface systems, native devices, and brand stationery rest inside quiet mineral frames while conversion paths stay unmistakable for founders, authors, and enterprise decision-makers.\n\nThat single visual world ships in two live-switchable editions that share every color token, spacing grid, accessibility floor, and motion curve while differing deliberately in geometry and display register. Edition I — Editorial Folio (`/`) interprets the house as an archival press monograph with architectural knife-edge `0px` corners, gold-ruled mineral bands, upright roman `Bodoni Moda` headlines paired with `Hanken Grotesk` UI copy, and a bottom 7-discipline interactive bridge. Edition II — Sovereign Prism (`/prism`) interprets the same house as a sculpted hardware monolith with concentric `24px`–`28px` rounded obsidian vessels, `9999px` full-pill controls, `Hanken Grotesk` across both display and body, and an interactive 6-face GPU-accelerated 3D smoked amber-gold glass cube suspending the HAE emblem above a warm floor caustic.\n\nThe system explicitly rejects purple-to-indigo or cyan SaaS gradients, decorative gradient text on headings, uppercase eyebrow/kicker tags above headings, uniform 3-column icon-in-circle feature grids, emoji icons, italic display headers, and fabricated vanity hero counters.",
+    "keyCharacteristics": [
+      "One locked Obsidian & Sovereign Gold palette shared verbatim across Edition I (Editorial Folio) and Edition II (Sovereign Prism).",
+      "Flat architectural mineral layering (`#050507`, `#09090b`, `#111114`, `#18181c`) separated by `1px` gold hairlines instead of outer drop shadows.",
+      "Dual-edition geometric grammar: strict `0px` right-angled folio plates on `/` and concentric `12px`–`28px` monoliths with `9999px` pills on `/prism`.",
+      "Editorial precision in type: upright roman `Bodoni Moda` (Edition I), tight modernist `Hanken Grotesk` (Edition II + all UI copy), and tabular `JetBrains Mono` strictly for plate codes and technical specifications.",
+      "Restrained exponential ease-out motion (`cubic-bezier(0.16, 1, 0.3, 1)`), subtle tactile press compression (`scale(0.97)`), and complete `prefers-reduced-motion` fallbacks."
+    ],
+    "rules": [
+      {
+        "name": "The Sovereign Gold Restraint Rule",
+        "body": "Solid brushed gold (`#d4af6a`) is restricted to primary conversion actions, the single selected filter or bridge plate, and `1px` architectural boundaries so metallic accents stay under ~10% of any viewport and retain authority.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mineral Layering Rule",
+        "body": "Surface hierarchy is constructed through four matte mineral steps (`#050507`, `#09090b`, `#111114`, `#18181c`) separated by `1px` hairlines rather than drop shadows, glowing cards, or grey washes.",
+        "section": "colors"
+      },
+      {
+        "name": "The Zero-AI-Gradient Rule",
+        "body": "Never apply violet, indigo, cyan, or decorative multi-stop gradients to backgrounds, cards, buttons, or heading text; the only permitted gradients in the entire system are Edition II's radial warm-gold hero skylight and smoked-glass 3D cube reflections.",
+        "section": "colors"
+      },
+      {
+        "name": "The Upright Roman Rule",
+        "body": "Every heading (`h1`–`h4`) enforces `font-style: normal`, `text-wrap: balance`, and `overflow-wrap: anywhere`; `Bodoni Moda` is loaded exclusively in upright style with zero italic headlines.",
+        "section": "typography"
+      },
+      {
+        "name": "The No-Eyebrow Rule",
+        "body": "Never place small uppercase kicker tags above section titles. Headlines carry their own architectural weight; mono labels appear solely as functional metadata inside plates, tabs, and specification tables.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Index Rule",
+        "body": "Every numeric counter, plate ID, Roman fraction, and selected-discipline tally uses `font-variant-numeric: tabular-nums` (`.tabular`) so interactive state changes never cause horizontal reflow.",
+        "section": "typography"
+      },
+      {
+        "name": "The Single-Declaration Elevation Rule",
+        "body": "Every UI container declares depth once — through a tonal mineral step paired with a single crisp `1px` hairline border. Never combine a border stroke with a blurry outer box shadow or colored neon halo.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Concentric Vessel Rule",
+        "body": "Inside Edition II, every nested surface steps down its corner radius (`28px` hero -> `24px` vessel -> `20px` plate -> `18px` frame -> `14px` tile -> `12px` input) and never mixes `0px` Edition I corners into rounded Prism compositions.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do keep brushed sovereign gold (`#d4af6a`) below ~10% of any screen, reserving solid gold fills strictly for primary actions and the single active tab or filter.",
+      "Do separate dark surfaces using the locked four-step mineral scale (`#050507`, `#09090b`, `#111114`, `#18181c`) paired with `1px` gold (`rgba(212, 175, 106, 0.22)`) or alabaster (`rgba(244, 239, 230, 0.1)`) hairlines.",
+      "Do keep every corner in Edition I (`/` and `/works/[slug]`) strictly `0px` and every container in Edition II (`/prism`) strictly concentric (`28px` -> `24px` -> `20px` -> `18px` -> `14px` -> `12px`, with `9999px` pills for controls).",
+      "Do set all headings (`h1`–`h4`) in upright roman style (`font-style: normal`, `text-wrap: balance`) and apply `tabular-nums` (`.tabular`) to all plate IDs, Roman fractions, and counters.",
+      "Do use crisp, uniform-stroke SVG icons (`16px`–`20px`, `stroke-width: 1.5–1.85`) and label every illustrative showcase piece transparently as `Illustrative Studio Specimen`.",
+      "Do gate hover image zooms behind `@media (hover: hover) and (pointer: fine)` and honor `prefers-reduced-motion: reduce` across Lenis, GSAP scroll reveals, press transforms, and the 3D Prism cube."
+    ],
+    "donts": [
+      "Don't introduce purple, indigo, cyan, or multi-stop AI-cliché gradients anywhere on backgrounds, buttons, badges, or headings.",
+      "Don't place uppercase eyebrow/kicker tags above section headings or stack 3 identical icon-in-circle service cards.",
+      "Don't apply outer drop shadows, glowing hover halos, or ghost-card double elevation to cards, buttons, or vessels.",
+      "Don't mix Edition I sharp `0px` corners with Edition II rounded vessels on the same view, or apply italic styling to `Bodoni Moda` headers.",
+      "Don't use emojis as UI icons or fabricate client metrics, press logos, or placeholder testimonials.",
+      "Don't animate interactive controls from `scale(0)` or use bouncy spring physics; stick to `cubic-bezier(0.16, 1, 0.3, 1)` under `280ms` for UI state transitions."
+    ]
+  }
+}
