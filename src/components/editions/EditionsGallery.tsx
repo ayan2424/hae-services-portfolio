@@ -5,7 +5,6 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { EditionShellHeader } from "@/components/EditionShellHeader";
 import { Footer } from "@/components/Footer";
-import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import {
   ALL_EDITIONS,
   EDITION_CATEGORIES,
@@ -31,7 +30,6 @@ export function EditionsGallery() {
       : ALL_EDITIONS.filter((e) => e.category === category);
 
   return (
-    <SmoothScrollProvider>
       <div id="top" className="min-h-screen bg-obsidian-deep text-alabaster">
         <EditionShellHeader
           active="editions"
@@ -260,6 +258,5 @@ export function EditionsGallery() {
 
         <Footer />
       </div>
-    </SmoothScrollProvider>
   );
 }

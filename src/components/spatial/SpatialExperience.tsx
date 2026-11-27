@@ -6,7 +6,7 @@ import { EditionShellHeader } from "@/components/EditionShellHeader";
 import { Prism3DCube } from "@/components/prism/Prism3DCube";
 import { CaseStudyDrawer } from "@/components/CaseStudyDrawer";
 import { CommissionComposer } from "@/components/CommissionComposer";
-import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
+import { Footer } from "@/components/Footer";
 import {
   CASE_STUDIES,
   DISCIPLINES,
@@ -161,7 +161,6 @@ export function SpatialExperience() {
   ];
 
   return (
-    <SmoothScrollProvider>
       <div
         id="top"
         className={`min-h-screen text-alabaster ${
@@ -185,25 +184,7 @@ export function SpatialExperience() {
           >
             <div className="grid grid-cols-1 gap-8 p-6 sm:p-10 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:items-center lg:p-14">
               <div>
-                <div className="flex flex-wrap items-center gap-3">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border hairline-gold bg-basalt px-3.5 py-1 font-mono text-[11px] text-gold">
-                    <Compass className="h-3.5 w-3.5" strokeWidth={1.75} />
-                    <span>Interactive 3D Stage · Pointer Reactive</span>
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setArchivalTone((v) => !v)}
-                    aria-pressed={archivalTone}
-                    className="pressable inline-flex cursor-pointer items-center gap-1.5 rounded-full border hairline-gold bg-obsidian-deep px-3.5 py-1 font-mono text-[11px] text-gold-bright hover:border-gold"
-                  >
-                    <Layers className="h-3.5 w-3.5" strokeWidth={1.75} />
-                    <span>
-                      {archivalTone ? "Tone: Warm Golden Glow" : "Tone: Pure Obsidian"}
-                    </span>
-                  </button>
-                </div>
-
-                <h1 className="mt-7 font-display text-[clamp(2.4rem,4.7vw,4.6rem)] leading-[1.03] tracking-[-0.025em] text-alabaster">
+                <h1 className="font-display text-[clamp(2.4rem,4.7vw,4.6rem)] leading-[1.03] tracking-[-0.025em] text-alabaster">
                   Tactile 3D craft across print, brand &amp;{" "}
                   <span className="text-gold-bright">spatial software.</span>
                 </h1>
@@ -236,9 +217,23 @@ export function SpatialExperience() {
               {/* Right 3D Optical Sculpture Stage */}
               <div className="flex flex-col items-center justify-center rounded-[24px] border hairline-gold bg-obsidian-deep px-6 py-10">
                 <Prism3DCube />
-                <p className="mt-4 text-center font-mono text-[11px] text-stone-dim">
-                  Move cursor to orbit 6-face smoked amber-gold glass cube
-                </p>
+                <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-stone">
+                    <Compass className="h-3.5 w-3.5 text-gold" strokeWidth={1.75} />
+                    <span>Move cursor to orbit 3D glass cube</span>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setArchivalTone((v) => !v)}
+                    aria-pressed={archivalTone}
+                    className="pressable inline-flex cursor-pointer items-center gap-1.5 rounded-full border hairline-gold bg-basalt px-3 py-1 font-mono text-[11px] text-gold-bright hover:border-gold"
+                  >
+                    <Layers className="h-3.5 w-3.5" strokeWidth={1.75} />
+                    <span>
+                      {archivalTone ? "Tone: Warm Gold" : "Tone: Pure Obsidian"}
+                    </span>
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -431,6 +426,8 @@ export function SpatialExperience() {
           </div>
         </main>
 
+        <Footer />
+
         <CaseStudyDrawer
           study={drawerStudy}
           onClose={() => setDrawerStudy(null)}
@@ -438,6 +435,5 @@ export function SpatialExperience() {
           variant="prism"
         />
       </div>
-    </SmoothScrollProvider>
   );
 }

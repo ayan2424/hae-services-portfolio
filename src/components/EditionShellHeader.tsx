@@ -62,7 +62,7 @@ export function EditionShellHeader({
               <span className="text-base font-semibold tracking-[-0.015em] whitespace-nowrap sm:text-lg">
                 {STUDIO_PROFILE.brandName}
               </span>
-              <span className="hidden font-mono text-[11px] text-gold-muted sm:inline">
+              <span className="hidden font-mono text-[11px] text-gold sm:inline">
                 {editionSubtitle}
               </span>
             </div>

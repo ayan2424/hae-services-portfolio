@@ -53,8 +53,24 @@ const BOOT_ENTRIES: LogEntry[] = [
         tone: "alabaster",
       },
       {
-        text: "Type 'help', click any command chip below, or run 'open 1' through 'open 7' to load specimens.",
+        text: "  [I]   eBooks & Digital Publishing     [V]   Technical SEO & Search Growth",
         tone: "stone",
+      },
+      {
+        text: "  [II]  Flagship Websites               [VI]  Brand Identity Systems",
+        tone: "stone",
+      },
+      {
+        text: "  [III] Custom Web Applications         [VII] Graphic & Editorial Design",
+        tone: "stone",
+      },
+      {
+        text: "  [IV]  Native Mobile Applications      Direct: commissions@haeservices.studio",
+        tone: "stone",
+      },
+      {
+        text: "Type 'help', click any command chip below, or run 'open 1' through 'open 7' to inspect specimens.",
+        tone: "gold",
       },
     ],
   },
@@ -242,8 +258,8 @@ export function TerminalExperience() {
             </h1>
             <p className="mt-2 max-w-[60ch] text-sm text-stone">
               Interactive command-line portfolio for engineers, founders, and
-              technical buyers — type or click commands on the left while
-              inspecting live specimens on the right.
+              technical buyers — type or click commands in the console to inspect
+              live specimens in the monitor.
             </p>
           </div>
           <Link
@@ -281,7 +297,7 @@ export function TerminalExperience() {
                 <div key={entry.id} className="mb-4 last:mb-0">
                   {entry.command && (
                     <div className="flex items-center gap-2 text-gold-bright">
-                      <span className="text-gold-muted">hae@studio:~$</span>
+                      <span className="text-gold-muted">hae@services:~$</span>
                       <span>{entry.command}</span>
                     </div>
                   )}
@@ -333,7 +349,7 @@ export function TerminalExperience() {
               className="flex items-center gap-2 border-t hairline-gold bg-obsidian-deep px-4 py-3"
             >
               <label htmlFor="cli-input" className="shrink-0 font-mono text-xs text-gold">
-                hae@studio:~$
+                hae@services:~$
               </label>
               <input
                 id="cli-input"

@@ -13,7 +13,7 @@ import {
 import { EditionShellHeader } from "@/components/EditionShellHeader";
 import { CaseStudyDrawer } from "@/components/CaseStudyDrawer";
 import { CommissionComposer } from "@/components/CommissionComposer";
-import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
+import { Footer } from "@/components/Footer";
 import {
   CASE_STUDIES,
   DISCIPLINES,
@@ -62,7 +62,6 @@ export function BentoExperience() {
   };
 
   return (
-    <SmoothScrollProvider>
       <div id="top" className="min-h-screen bg-obsidian-deep text-alabaster">
         <EditionShellHeader
           active="bento"
@@ -101,9 +100,6 @@ export function BentoExperience() {
                       </p>
                     </div>
                   </div>
-                  <span className="rounded-full border hairline-gold bg-basalt px-3 py-1 font-mono text-[11px] text-stone">
-                    Seven Disciplines · One House
-                  </span>
                 </div>
 
                 <h1 className="mt-8 font-sans text-[clamp(2.15rem,4.1vw,3.9rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-alabaster">
@@ -532,6 +528,8 @@ export function BentoExperience() {
           </div>
         </main>
 
+        <Footer />
+
         <CaseStudyDrawer
           study={drawerStudy}
           onClose={() => setDrawerStudy(null)}
@@ -539,6 +537,5 @@ export function BentoExperience() {
           variant="prism"
         />
       </div>
-    </SmoothScrollProvider>
   );
 }

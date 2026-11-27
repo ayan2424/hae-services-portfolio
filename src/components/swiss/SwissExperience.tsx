@@ -6,7 +6,6 @@ import { EditionShellHeader } from "@/components/EditionShellHeader";
 import { CaseStudyDrawer } from "@/components/CaseStudyDrawer";
 import { CommissionComposer } from "@/components/CommissionComposer";
 import { Footer } from "@/components/Footer";
-import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import {
   CASE_STUDIES,
   DISCIPLINES,
@@ -39,7 +38,6 @@ export function SwissExperience() {
   };
 
   return (
-    <SmoothScrollProvider>
       <div id="top" className="min-h-screen bg-obsidian text-alabaster">
         <EditionShellHeader
           active="swiss"
@@ -77,7 +75,7 @@ export function SwissExperience() {
               </div>
 
               <div className="px-5 py-14 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
-                <h1 className="font-sans text-[clamp(3rem,8.4vw,7.4rem)] font-bold leading-[0.94] tracking-[-0.045em] text-alabaster uppercase">
+                <h1 className="font-sans text-[clamp(2.8rem,7.2vw,6rem)] font-bold leading-[0.95] tracking-[-0.04em] text-alabaster uppercase">
                   HAE SERVICES
                   <span className="block text-gold">PRECISION CRAFT.</span>
                 </h1>
@@ -150,16 +148,16 @@ export function SwissExperience() {
           >
             <div className="mx-auto max-w-[1440px] border-x hairline-gold">
               <div className="grid grid-cols-1 border-b hairline-gold lg:grid-cols-12">
-                <div className="border-b hairline-gold px-5 py-6 sm:px-8 lg:col-span-4 lg:border-r lg:border-b-0">
-                  <span className="font-mono text-xs text-gold tabular">
-                    SECTION 02 / 04
-                  </span>
+                <div className="flex items-baseline justify-between gap-4 border-b hairline-gold px-5 py-6 sm:px-8 lg:col-span-4 lg:border-r lg:border-b-0">
                   <h2
                     id="swiss-archive-heading"
-                    className="mt-2 font-sans text-3xl font-bold tracking-[-0.03em] text-alabaster"
+                    className="font-sans text-3xl font-bold tracking-[-0.03em] text-alabaster"
                   >
                     Specimen Archive
                   </h2>
+                  <span className="font-mono text-xs text-gold tabular">
+                    02 / 04
+                  </span>
                 </div>
                 <div className="flex items-center px-5 py-6 sm:px-8 lg:col-span-8">
                   <p className="max-w-[60ch] text-sm leading-[1.65] text-stone">
@@ -281,16 +279,16 @@ export function SwissExperience() {
             className="scroll-mt-24 border-b hairline-gold bg-obsidian-deep"
           >
             <div className="mx-auto max-w-[1440px] border-x hairline-gold">
-              <div className="border-b hairline-gold px-5 py-8 sm:px-8 lg:px-12">
-                <span className="font-mono text-xs text-gold tabular">
-                  SECTION 03 / 04 · SPECIFICATION MATRIX
-                </span>
+              <div className="flex flex-wrap items-baseline justify-between gap-4 border-b hairline-gold px-5 py-8 sm:px-8 lg:px-12">
                 <h2
                   id="swiss-cap-heading"
-                  className="mt-2 font-sans text-3xl font-bold tracking-[-0.03em] text-alabaster sm:text-4xl"
+                  className="font-sans text-3xl font-bold tracking-[-0.03em] text-alabaster sm:text-4xl"
                 >
                   Seven Disciplines &amp; Delivery Protocol
                 </h2>
+                <span className="font-mono text-xs text-gold tabular">
+                  03 / 04 · Specification Matrix
+                </span>
               </div>
 
               <div className="grid grid-cols-1 divide-y divide-rule-subtle md:grid-cols-2 md:divide-y-0">
@@ -376,6 +374,5 @@ export function SwissExperience() {
           variant="folio"
         />
       </div>
-    </SmoothScrollProvider>
   );
 }

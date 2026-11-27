@@ -5,7 +5,7 @@ import { ArrowDown, ArrowUpRight, Check } from "lucide-react";
 import { EditionShellHeader } from "@/components/EditionShellHeader";
 import { CaseStudyDrawer } from "@/components/CaseStudyDrawer";
 import { CommissionComposer } from "@/components/CommissionComposer";
-import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
+import { Footer } from "@/components/Footer";
 import {
   CASE_STUDIES,
   DISCIPLINES,
@@ -60,7 +60,6 @@ export function StackExperience() {
   };
 
   return (
-    <SmoothScrollProvider>
       <div id="top" className="min-h-screen bg-obsidian-deep text-alabaster">
         {/* Scroll Progress Gold Hairline */}
         <div
@@ -151,7 +150,7 @@ export function StackExperience() {
                         </span>
                         {study.title}
                       </a>
-                      <span className="shrink-0 font-mono text-[11px] text-stone-dim">
+                      <span className="shrink-0 font-mono text-[11px] text-stone">
                         {getDisciplineById(study.primaryDiscipline).shortLabel}
                       </span>
                     </li>
@@ -397,6 +396,8 @@ export function StackExperience() {
           </div>
         </main>
 
+        <Footer />
+
         <CaseStudyDrawer
           study={drawerStudy}
           onClose={() => setDrawerStudy(null)}
@@ -404,6 +405,5 @@ export function StackExperience() {
           variant="prism"
         />
       </div>
-    </SmoothScrollProvider>
   );
 }

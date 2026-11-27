@@ -6,7 +6,6 @@ import { EditionShellHeader } from "@/components/EditionShellHeader";
 import { CaseStudyDrawer } from "@/components/CaseStudyDrawer";
 import { CommissionComposer } from "@/components/CommissionComposer";
 import { Footer } from "@/components/Footer";
-import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import {
   CASE_STUDIES,
   DISCIPLINES,
@@ -44,7 +43,6 @@ export function BauhausExperience() {
   };
 
   return (
-    <SmoothScrollProvider>
       <div id="top" className="min-h-screen bg-obsidian-deep text-alabaster">
         <EditionShellHeader
           active="bauhaus"
@@ -64,16 +62,7 @@ export function BauhausExperience() {
             {/* Left Bold Statement Block */}
             <div className="brutal-gold flex flex-col justify-between border-2 border-gold bg-obsidian p-6 sm:p-10 lg:col-span-7">
               <div>
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-gold pb-4">
-                  <span className="bg-gold px-3 py-1 font-mono text-xs font-bold text-obsidian-deep uppercase">
-                    HAE SERVICES · CONSTRUCT 2026
-                  </span>
-                  <span className="font-mono text-xs text-gold tabular">
-                    07 DISCIPLINES / 01 HOUSE
-                  </span>
-                </div>
-
-                <h1 className="mt-7 font-sans text-[clamp(2.5rem,5.4vw,4.9rem)] font-bold leading-[0.98] tracking-[-0.04em] text-alabaster uppercase">
+                <h1 className="font-sans text-[clamp(2.5rem,5.4vw,4.9rem)] font-bold leading-[0.98] tracking-[-0.04em] text-alabaster uppercase">
                   BOLD FORM.
                   <span className="mt-1 inline-block bg-gold px-2.5 text-obsidian-deep">
                     BUILT TO LEAD.
@@ -88,21 +77,32 @@ export function BauhausExperience() {
                 </p>
               </div>
 
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <button
-                  type="button"
-                  onClick={() => scrollToCommission()}
-                  className="pressable brutal-gold-sm inline-flex cursor-pointer items-center gap-2 whitespace-nowrap border-2 border-obsidian-deep bg-gold px-7 py-4 text-sm font-bold text-obsidian-deep uppercase hover:bg-gold-bright"
-                >
-                  <span>Build Your Brief</span>
-                  <ArrowUpRight className="h-4 w-4" strokeWidth={2.2} />
-                </button>
-                <a
-                  href="#works"
-                  className="pressable brutal-gold-sm inline-flex items-center gap-2 whitespace-nowrap border-2 border-gold bg-basalt px-6 py-4 text-sm font-bold text-alabaster uppercase hover:bg-gold hover:text-obsidian-deep"
-                >
-                  <span>Inspect 7 Plates</span>
-                </a>
+              <div className="mt-8 space-y-6">
+                <div className="flex flex-wrap items-center gap-4">
+                  <button
+                    type="button"
+                    onClick={() => scrollToCommission()}
+                    className="pressable brutal-gold-sm inline-flex cursor-pointer items-center gap-2 whitespace-nowrap border-2 border-obsidian-deep bg-gold px-7 py-4 text-sm font-bold text-obsidian-deep uppercase hover:bg-gold-bright"
+                  >
+                    <span>Build Your Brief</span>
+                    <ArrowUpRight className="h-4 w-4" strokeWidth={2.2} />
+                  </button>
+                  <a
+                    href="#works"
+                    className="pressable brutal-gold-sm inline-flex items-center gap-2 whitespace-nowrap border-2 border-gold bg-basalt px-6 py-4 text-sm font-bold text-alabaster uppercase hover:bg-gold hover:text-obsidian-deep"
+                  >
+                    <span>Inspect 7 Plates</span>
+                  </a>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-gold pt-4">
+                  <span className="bg-gold px-3 py-1 font-mono text-xs font-bold text-obsidian-deep uppercase">
+                    HAE SERVICES · CONSTRUCT 2026
+                  </span>
+                  <span className="font-mono text-xs text-gold tabular">
+                    07 DISCIPLINES / 01 HOUSE
+                  </span>
+                </div>
               </div>
             </div>
 
@@ -416,6 +416,5 @@ export function BauhausExperience() {
           variant="folio"
         />
       </div>
-    </SmoothScrollProvider>
   );
 }

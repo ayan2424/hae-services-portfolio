@@ -24,10 +24,10 @@ export async function generateMetadata({
   const { slug } = await params;
   const study = CASE_STUDIES.find((c) => c.slug === slug);
   if (!study) {
-    return { title: "Case Study Not Found — HBA Services" };
+    return { title: "Case Study Not Found — HAE Services" };
   }
   return {
-    title: `${study.title} — HBA Services`,
+    title: `${study.title} — HAE Services`,
     description: study.summary,
   };
 }
@@ -136,7 +136,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
 
           <section className="border hairline-gold bg-basalt p-7">
             <h2 className="font-display text-2xl font-normal text-alabaster">
-              HBA Services Architecture
+              HAE Services Architecture
             </h2>
             <p className="mt-4 text-sm leading-[1.7] text-stone">
               {study.approach}

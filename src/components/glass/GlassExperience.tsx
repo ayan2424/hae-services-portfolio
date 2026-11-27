@@ -5,7 +5,7 @@ import { ArrowUpRight, Check, Layers, SlidersHorizontal } from "lucide-react";
 import { EditionShellHeader } from "@/components/EditionShellHeader";
 import { CaseStudyDrawer } from "@/components/CaseStudyDrawer";
 import { CommissionComposer } from "@/components/CommissionComposer";
-import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
+import { Footer } from "@/components/Footer";
 import {
   CASE_STUDIES,
   DISCIPLINES,
@@ -46,7 +46,6 @@ export function GlassExperience() {
   };
 
   return (
-    <SmoothScrollProvider>
       <div id="top" className="aurora-gold-mesh min-h-screen text-alabaster">
         <EditionShellHeader
           active="glass"
@@ -127,9 +126,9 @@ export function GlassExperience() {
                 </h1>
 
                 <p className="mt-5 max-w-[54ch] text-base leading-[1.68] text-stone">
-                  Frosted smoked-obsidian panes, restrained warm champagne-gold
-                  aurora ambience, and WCAG-verified high-contrast tactile
-                  controls showcasing all seven HAE Services disciplines.
+                  One dedicated senior house uniting publishing, brand identity,
+                  graphic design, flagship websites, custom web applications,
+                  native mobile apps, and technical search growth.
                 </p>
 
                 <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -354,6 +353,8 @@ export function GlassExperience() {
           </div>
         </main>
 
+        <Footer />
+
         <CaseStudyDrawer
           study={drawerStudy}
           onClose={() => setDrawerStudy(null)}
@@ -361,6 +362,5 @@ export function GlassExperience() {
           variant="prism"
         />
       </div>
-    </SmoothScrollProvider>
   );
 }

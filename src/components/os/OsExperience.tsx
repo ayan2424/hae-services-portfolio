@@ -18,6 +18,7 @@ import {
 import { EditionSwitcher } from "@/components/EditionSwitcher";
 import { CaseStudyDrawer } from "@/components/CaseStudyDrawer";
 import { CommissionComposer } from "@/components/CommissionComposer";
+import { Footer } from "@/components/Footer";
 import {
   CASE_STUDIES,
   DISCIPLINES,
@@ -207,7 +208,7 @@ export function OsExperience() {
                 />
               </div>
               <span className="text-sm font-semibold whitespace-nowrap">
-                HAE OS
+                HAE Services OS
               </span>
             </Link>
             <span className="hidden font-mono text-[11px] text-stone-dim md:inline">
@@ -723,6 +724,8 @@ export function OsExperience() {
           />
         </div>
       </main>
+
+      <Footer />
 
       <CaseStudyDrawer
         study={drawerStudy}
