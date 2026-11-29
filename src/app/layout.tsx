@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Bodoni_Moda, Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
+import { PlatformTour } from "@/components/PlatformTour";
 
 const bodoniModa = Bodoni_Moda({
   subsets: ["latin"],
@@ -88,7 +89,10 @@ export default function RootLayout({
             __html: JSON.stringify(organizationJsonLd),
           }}
         />
-        <SmoothScrollProvider>{children}</SmoothScrollProvider>
+        <SmoothScrollProvider>
+          {children}
+          <PlatformTour />
+        </SmoothScrollProvider>
       </body>
     </html>
   );

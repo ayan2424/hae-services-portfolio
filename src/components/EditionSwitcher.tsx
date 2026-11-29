@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, ChevronDown, Grid2X2 } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Compass, Grid2X2 } from "lucide-react";
+import { triggerPlatformTour } from "@/components/PlatformTour";
 import {
   ALL_EDITIONS,
   EDITION_CATEGORIES,
@@ -123,7 +124,7 @@ export function EditionSwitcher({
   const menuRadius = isPill ? "rounded-[20px]" : "";
 
   return (
-    <div ref={containerRef} className="relative inline-flex items-center">
+    <div ref={containerRef} data-tour="edition-switcher" className="relative inline-flex items-center">
       <div
         role="group"
         aria-label="Switch portfolio theme edition"
@@ -193,17 +194,30 @@ export function EditionSwitcher({
                 Same dark black &amp; brushed gold palette expressed across 12 distinct architectures.
               </p>
             </div>
-            <Link
-              href="/editions"
-              onClick={() => {
-                setOpen(false);
-                onNavigate?.();
-              }}
-              className={`pressable inline-flex items-center gap-1.5 whitespace-nowrap bg-gold px-3.5 py-1.5 text-xs font-semibold text-obsidian-deep hover:bg-gold-bright ${itemRadius}`}
-            >
-              <span>Gallery &amp; Guide</span>
-              <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.8} />
-            </Link>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setOpen(false);
+                  triggerPlatformTour("tour");
+                }}
+                className={`pressable inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap border hairline-gold bg-basalt px-3 py-1.5 text-xs font-semibold text-gold-bright hover:border-gold ${itemRadius}`}
+              >
+                <Compass className="h-3.5 w-3.5" strokeWidth={1.75} />
+                <span>Guided Tour</span>
+              </button>
+              <Link
+                href="/editions"
+                onClick={() => {
+                  setOpen(false);
+                  onNavigate?.();
+                }}
+                className={`pressable inline-flex items-center gap-1.5 whitespace-nowrap bg-gold px-3.5 py-1.5 text-xs font-semibold text-obsidian-deep hover:bg-gold-bright ${itemRadius}`}
+              >
+                <span>Gallery &amp; Guide</span>
+                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.8} />
+              </Link>
+            </div>
           </div>
 
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">

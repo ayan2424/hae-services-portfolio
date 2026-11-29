@@ -96,6 +96,7 @@ export function VaultExperience() {
 
           <button
             type="button"
+            data-tour="mobile-menu-trigger"
             onClick={() => setMobileOpen((o) => !o)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}

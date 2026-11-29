@@ -97,6 +97,7 @@ export function EditionShellHeader({
 
           <button
             type="button"
+            data-tour="mobile-menu-trigger"
             onClick={() => setMobileOpen((v) => !v)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}

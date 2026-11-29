@@ -73,6 +73,7 @@ export function PrismHeader({ onCommissionClick }: PrismHeaderProps) {
 
         <button
           type="button"
+          data-tour="mobile-menu-trigger"
           onClick={() => setMobileOpen((open) => !open)}
           aria-expanded={mobileOpen}
           aria-controls="prism-mobile-drawer"

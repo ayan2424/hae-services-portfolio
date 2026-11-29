@@ -241,6 +241,7 @@ export function OsExperience() {
             </span>
             <button
               type="button"
+              data-tour="mobile-menu-trigger"
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-expanded={mobileMenuOpen}
               aria-label={mobileMenuOpen ? "Close editions menu" : "Open editions menu"}

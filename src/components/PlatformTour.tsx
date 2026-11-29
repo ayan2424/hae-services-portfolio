@@ -1,0 +1,723 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  BookOpen,
+  Check,
+  Compass,
+  LayoutGrid,
+  RotateCcw,
+  SlidersHorizontal,
+  X,
+} from "lucide-react";
+import { ALL_EDITIONS, getEditionByKey, type EditionKey } from "@/data/editions";
+
+const STORAGE_KEY = "hae_platform_tour_seen_v1";
+export const OPEN_TOUR_EVENT = "hae:open-platform-tour";
+
+interface TourStep {
+  id: string;
+  title: string;
+  summary: string;
+  actionHint: string;
+  desktopSelector?: string;
+  mobileSelector?: string;
+  scrollToSelector?: string;
+  includeMatcher?: boolean;
+}
+
+interface SpotlightRect {
+  top: number;
+  left: number;
+  width: number;
+  height: number;
+}
+
+interface MatcherOption {
+  id: string;
+  label: string;
+  subtitle: string;
+  editionKeys: Exclude<EditionKey, "editions">[];
+  reason: string;
+}
+
+const MATCHER_OPTIONS: MatcherOption[] = [
+  {
+    id: "saas-software",
+    label: "SaaS / Web & Mobile Apps",
+    subtitle: "Startups, founders & technical buyers",
+    editionKeys: ["prism", "bento", "terminal"],
+    reason:
+      "Showcases 3D software craft, scannable Bento modules, or an interactive CLI developer experience.",
+  },
+  {
+    id: "publishing-luxury",
+    label: "eBooks, Publishing & Luxury Brand",
+    subtitle: "Authors, editorial houses & ateliers",
+    editionKeys: ["folio", "atelier", "stack"],
+    reason:
+      "Archival serif typography, panoramic showcase curtains, and narrative case-study storytelling.",
+  },
+  {
+    id: "enterprise-b2b",
+    label: "Enterprise & Multi-Service Scope",
+    subtitle: "Corporate teams & structured RFPs",
+    editionKeys: ["vault", "swiss", "folio"],
+    reason:
+      "Built-in multi-discipline scope assembly, clear assurance ledger, and mathematical Swiss clarity.",
+  },
+  {
+    id: "creative-3d",
+    label: "Interactive 3D & Product Showcase",
+    subtitle: "Design directors & memorable launches",
+    editionKeys: ["spatial", "os", "glass"],
+    reason:
+      "Tactile 3D glass prism, draggable studio OS windows, and luminous obsidian-gold depth.",
+  },
+  {
+    id: "bold-campaign",
+    label: "Bold Studio & Standout Campaign",
+    subtitle: "Graphic design & high-contrast brands",
+    editionKeys: ["bauhaus", "stack", "atelier"],
+    reason:
+      "High-contrast gold Neobrutalist geometry and multi-ratio visual masonry that stands out instantly.",
+  },
+  {
+    id: "full-house",
+    label: "Full-Suite Brand & Digital Launch",
+    subtitle: "Web, brand, SEO, apps & book together",
+    editionKeys: ["vault", "folio", "bento"],
+    reason:
+      "Combines executive authority, multi-discipline scope assembly, and instant project brief routing.",
+  },
+];
+
+const TOUR_STEPS: TourStep[] = [
+  {
+    id: "welcome",
+    title: "Welcome to HAE Services",
+    summary:
+      "This portfolio showcases all 7 HAE Services disciplines — eBooks, Websites, Web Apps, Native Apps, SEO, Branding, and Graphic Design — across 12 live-switchable Obsidian & Gold editions.",
+    actionHint:
+      "Follow this quick 5-step walkthrough or switch to 'Help Me Decide' anytime to get an instant theme recommendation.",
+  },
+  {
+    id: "switch-editions",
+    title: "Where to Switch Between All 12 Templates",
+    summary:
+      "Use the top Edition Switcher anytime. Click Folio, Prism, Atelier, or Vault directly — or open '12 Styles' to switch across Bento, Swiss Grid, Liquid Glass, Bauhaus, Sticky Stack, CLI Terminal, Studio OS, and 3D Spatial.",
+    actionHint:
+      "On mobile devices, tap the top-right menu button to access all 12 editions cleanly.",
+    desktopSelector: '[data-tour="edition-switcher"]',
+    mobileSelector: '[data-tour="mobile-menu-trigger"]',
+  },
+  {
+    id: "decide-theme",
+    title: "How to Choose the Right Theme",
+    summary:
+      "Every edition keeps the exact same dark obsidian & gold brand identity while changing layout and interactive feel. Pick your client goal below to see the top matches, or open the All 12 Gallery for side-by-side comparison.",
+    actionHint:
+      "Click any goal below to preview recommended templates and jump straight in.",
+    includeMatcher: true,
+    desktopSelector: '[data-tour="edition-switcher"]',
+  },
+  {
+    id: "inspect-works",
+    title: "Inspect Specimens & Interactive Plates",
+    summary:
+      "Every showcase item opens a complete Architecture Dossier detailing the challenge, engineering/design approach, and deliverables. Interactive editions also let clients rotate the 3D logo cube, run CLI commands, or drag OS windows.",
+    actionHint:
+      "Click any specimen card or 'Inspect Dossier' button on the page to view full details.",
+    desktopSelector: "#works, #specimens, #story-stack, #cli-stage, #tilt-gallery, #catalog",
+    mobileSelector: "#works, #specimens, #story-stack, #cli-stage, #tilt-gallery, #catalog",
+    scrollToSelector: "#works, #specimens, #story-stack, #cli-stage, #tilt-gallery, #catalog",
+  },
+  {
+    id: "commission",
+    title: "Build & Send Your Project Brief",
+    summary:
+      "Ready to move forward? Select the exact disciplines needed, choose scope and timeline, and compose a structured Commission Dossier ready to copy or open straight in email.",
+    actionHint:
+      "You can replay this guide anytime from the bottom-left 'Platform Guide' button or inside '12 Styles'.",
+    desktopSelector: "#commission, #role-guide",
+    mobileSelector: "#commission, #role-guide",
+    scrollToSelector: "#commission, #role-guide",
+  },
+];
+
+export function triggerPlatformTour(mode: "tour" | "matcher" = "tour") {
+  if (typeof window === "undefined") return;
+  window.dispatchEvent(new CustomEvent(OPEN_TOUR_EVENT, { detail: { mode } }));
+}
+
+export function PlatformTour() {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const [stepIndex, setStepIndex] = useState(0);
+  const [mode, setMode] = useState<"tour" | "matcher">("tour");
+  const [selectedGoal, setSelectedGoal] = useState<string>(MATCHER_OPTIONS[0].id);
+  const [spotlight, setSpotlight] = useState<SpotlightRect | null>(null);
+  const [isMobile, setIsMobile] = useState(false);
+
+  const isEditionRoute = useMemo(() => {
+    if (!pathname) return false;
+    return !pathname.startsWith("/works/");
+  }, [pathname]);
+
+  const currentStep = TOUR_STEPS[stepIndex] ?? TOUR_STEPS[0];
+  const currentEdition = useMemo(() => {
+    if (pathname === "/") return ALL_EDITIONS[0];
+    if (pathname === "/editions") return null;
+    return ALL_EDITIONS.find((e) => e.href === pathname) ?? ALL_EDITIONS[0];
+  }, [pathname]);
+
+  const activeGoal =
+    MATCHER_OPTIONS.find((m) => m.id === selectedGoal) ?? MATCHER_OPTIONS[0];
+
+  const markSeenAndClose = useCallback(() => {
+    setOpen(false);
+    setSpotlight(null);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, "1");
+    } catch {
+      // ignore storage limits
+    }
+  }, []);
+
+  const openTourAt = useCallback((nextMode: "tour" | "matcher", startStep = 0) => {
+    setMode(nextMode);
+    setStepIndex(startStep);
+    setOpen(true);
+  }, []);
+
+  // Auto-open gracefully once on first visit (or via ?tour=1 query param)
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("tour") === "1") {
+      openTourAt("tour", 0);
+      return;
+    }
+    if (!isEditionRoute) return;
+
+    try {
+      const seen = window.localStorage.getItem(STORAGE_KEY);
+      if (!seen) {
+        const timer = window.setTimeout(() => {
+          setMode("tour");
+          setStepIndex(0);
+          setOpen(true);
+        }, 700);
+        return () => window.clearTimeout(timer);
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, [isEditionRoute, openTourAt]);
+
+  // Global custom event listener so headers, /editions gallery, or footer can trigger Tour / Recommender
+  useEffect(() => {
+    const handler = (e: Event) => {
+      const custom = e as CustomEvent<{ mode?: "tour" | "matcher" }>;
+      openTourAt(custom.detail?.mode ?? "tour", 0);
+    };
+    window.addEventListener(OPEN_TOUR_EVENT, handler);
+    return () => window.removeEventListener(OPEN_TOUR_EVENT, handler);
+  }, [openTourAt]);
+
+  // Measure target element rect for live spotlight highlight
+  const updateSpotlight = useCallback(() => {
+    if (typeof window === "undefined" || !open || mode !== "tour") {
+      setSpotlight(null);
+      return;
+    }
+
+    const mobile = window.innerWidth < 768;
+    setIsMobile(mobile);
+
+    const selector = mobile
+      ? currentStep.mobileSelector ?? currentStep.desktopSelector
+      : currentStep.desktopSelector;
+
+    if (!selector) {
+      setSpotlight(null);
+      return;
+    }
+
+    const target = document.querySelector<HTMLElement>(selector);
+    if (!target) {
+      setSpotlight(null);
+      return;
+    }
+
+    const rect = target.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) {
+      setSpotlight(null);
+      return;
+    }
+
+    // Clamp tall section highlights to visible viewport band so frame remains clear
+    const top = Math.max(8, rect.top - 6);
+    const bottom = Math.min(window.innerHeight - 12, rect.bottom + 6);
+    const height = Math.max(40, bottom - top);
+    const left = Math.max(8, rect.left - 6);
+    const width = Math.min(window.innerWidth - left - 8, rect.width + 12);
+
+    setSpotlight({ top, left, width, height });
+  }, [open, mode, currentStep]);
+
+  // Smooth-scroll target into view when step changes
+  useEffect(() => {
+    if (!open || mode !== "tour") {
+      setSpotlight(null);
+      return;
+    }
+
+    const scrollSel = currentStep.scrollToSelector;
+    if (scrollSel) {
+      const target = document.querySelector<HTMLElement>(scrollSel);
+      target?.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else if (currentStep.id === "switch-editions" || currentStep.id === "decide-theme") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    const t1 = window.setTimeout(updateSpotlight, 120);
+    const t2 = window.setTimeout(updateSpotlight, 460);
+    window.addEventListener("resize", updateSpotlight);
+    window.addEventListener("scroll", updateSpotlight, { passive: true });
+
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+      window.removeEventListener("resize", updateSpotlight);
+      window.removeEventListener("scroll", updateSpotlight);
+    };
+  }, [open, mode, currentStep, updateSpotlight]);
+
+  // Keyboard navigation (Escape, Left/Right arrows)
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        markSeenAndClose();
+      } else if (mode === "tour" && e.key === "ArrowRight") {
+        if (stepIndex < TOUR_STEPS.length - 1) setStepIndex((i) => i + 1);
+      } else if (mode === "tour" && e.key === "ArrowLeft") {
+        if (stepIndex > 0) setStepIndex((i) => i - 1);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open, mode, stepIndex, markSeenAndClose]);
+
+  const cardPositionClass = useMemo(() => {
+    if (mode === "matcher") {
+      return "inset-x-4 top-1/2 mx-auto -translate-y-1/2 max-w-2xl";
+    }
+    if (isMobile) {
+      return "inset-x-3 bottom-3 mx-auto max-w-md";
+    }
+    if (!spotlight) {
+      return "inset-x-4 top-1/2 mx-auto -translate-y-1/2 max-w-xl";
+    }
+    // If highlighting header switcher at top, dock card gracefully at bottom-right/center
+    if (spotlight.top < 140) {
+      return "bottom-6 right-6 max-w-lg";
+    }
+    return "bottom-6 right-6 max-w-lg";
+  }, [mode, isMobile, spotlight]);
+
+  return (
+    <>
+      {/* Persistent Unobtrusive Guide Launcher Pill (Bottom-Left) */}
+      {!open && (
+        <div className="fixed bottom-4 left-4 z-40 flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => openTourAt("tour", 0)}
+            aria-label="Open interactive platform walkthrough tutorial"
+            className="pressable inline-flex cursor-pointer items-center gap-2 rounded-full border border-gold/60 bg-obsidian-deep/95 px-3.5 py-2 text-xs font-semibold text-gold-bright backdrop-blur-md hover:border-gold hover:bg-gold hover:text-obsidian-deep"
+          >
+            <Compass className="h-3.5 w-3.5" strokeWidth={1.85} />
+            <span>Platform Guide</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => openTourAt("matcher", 0)}
+            aria-label="Help me choose the right HAE Services portfolio theme"
+            className="pressable hidden cursor-pointer items-center gap-1.5 rounded-full border hairline-gold bg-basalt/95 px-3 py-2 text-xs font-medium text-alabaster backdrop-blur-md hover:border-gold hover:text-gold-bright sm:inline-flex"
+          >
+            <SlidersHorizontal className="h-3.5 w-3.5 text-gold" strokeWidth={1.75} />
+            <span>Theme Finder</span>
+          </button>
+        </div>
+      )}
+
+      {/* Spotlight Overlay + Guided Tour Dialog */}
+      {open && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="HAE Services Platform Walkthrough & Theme Selector"
+          className="fixed inset-0 z-50"
+        >
+          {/* Scrim or SVG Cutout Backdrop */}
+          {spotlight && mode === "tour" ? (
+            <>
+              <div
+                aria-hidden="true"
+                onClick={markSeenAndClose}
+                className="fixed inset-0 bg-obsidian-deep/75 transition-opacity duration-200"
+                style={{
+                  clipPath: `polygon(
+                    0% 0%, 0% 100%, ${spotlight.left}px 100%,
+                    ${spotlight.left}px ${spotlight.top}px,
+                    ${spotlight.left + spotlight.width}px ${spotlight.top}px,
+                    ${spotlight.left + spotlight.width}px ${spotlight.top + spotlight.height}px,
+                    ${spotlight.left}px ${spotlight.top + spotlight.height}px,
+                    ${spotlight.left}px 100%, 100% 100%, 100% 0%
+                  )`,
+                }}
+              />
+              {/* Crisp Gold Spotlight Frame around target control */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none fixed rounded-[14px] border-2 border-gold-bright transition-all duration-200"
+                style={{
+                  top: `${spotlight.top}px`,
+                  left: `${spotlight.left}px`,
+                  width: `${spotlight.width}px`,
+                  height: `${spotlight.height}px`,
+                }}
+              />
+            </>
+          ) : (
+            <div
+              aria-hidden="true"
+              onClick={markSeenAndClose}
+              className="fixed inset-0 bg-obsidian-deep/80 backdrop-blur-[2px]"
+            />
+          )}
+
+          {/* Floating Guided Tutorial / Theme Finder Card */}
+          <div
+            className={`specimen-stage-enter fixed z-10 max-h-[84dvh] w-[calc(100vw-24px)] overflow-y-auto rounded-[22px] border hairline-gold bg-obsidian p-5 sm:p-6 ${cardPositionClass}`}
+          >
+            {/* Top Mode Tabs + Close Button */}
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-rule-subtle pb-4">
+              <div className="inline-flex items-center gap-1 rounded-full border hairline-gold bg-obsidian-deep p-1">
+                <button
+                  type="button"
+                  onClick={() => setMode("tour")}
+                  className={`pressable inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${
+                    mode === "tour"
+                      ? "bg-gold text-obsidian-deep"
+                      : "text-stone hover:text-alabaster"
+                  }`}
+                >
+                  <BookOpen className="h-3.5 w-3.5" strokeWidth={1.75} />
+                  <span>Step Guide</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMode("matcher")}
+                  className={`pressable inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${
+                    mode === "matcher"
+                      ? "bg-gold text-obsidian-deep"
+                      : "text-stone hover:text-alabaster"
+                  }`}
+                >
+                  <SlidersHorizontal className="h-3.5 w-3.5" strokeWidth={1.75} />
+                  <span>Theme Finder</span>
+                </button>
+              </div>
+
+              <div className="flex items-center gap-2.5">
+                {mode === "tour" && (
+                  <span className="font-mono text-xs text-gold tabular">
+                    Step {String(stepIndex + 1).padStart(2, "0")} /{" "}
+                    {String(TOUR_STEPS.length).padStart(2, "0")}
+                  </span>
+                )}
+                <button
+                  type="button"
+                  onClick={markSeenAndClose}
+                  aria-label="Close platform guide"
+                  className="pressable inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border hairline-gold bg-basalt text-stone hover:border-gold hover:text-alabaster"
+                >
+                  <X className="h-4 w-4" strokeWidth={1.75} />
+                </button>
+              </div>
+            </div>
+
+            {mode === "tour" ? (
+              <div className="mt-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h2 className="font-display text-2xl leading-[1.12] text-alabaster">
+                    {currentStep.title}
+                  </h2>
+                  {currentEdition && stepIndex === 0 && (
+                    <span className="rounded-full border border-rule-subtle bg-basalt px-2.5 py-0.5 font-mono text-[11px] text-gold-bright">
+                      Viewing: {currentEdition.fullLabel}
+                    </span>
+                  )}
+                </div>
+
+                <p className="mt-2.5 text-sm leading-[1.65] text-stone">
+                  {currentStep.summary}
+                </p>
+
+                {/* Inline Mini Theme Picker inside Step 3 so user immediately knows how to decide */}
+                {currentStep.includeMatcher && (
+                  <div className="mt-4 rounded-[16px] border hairline-gold bg-basalt p-3.5">
+                    <div className="flex flex-wrap gap-1.5">
+                      {MATCHER_OPTIONS.map((opt) => {
+                        const active = opt.id === selectedGoal;
+                        return (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            onClick={() => setSelectedGoal(opt.id)}
+                            className={`pressable cursor-pointer rounded-full border px-3 py-1 text-xs font-medium ${
+                              active
+                                ? "border-gold bg-gold text-obsidian-deep font-semibold"
+                                : "border-rule-subtle bg-obsidian-deep text-stone hover:border-gold hover:text-alabaster"
+                            }`}
+                          >
+                            {opt.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <p className="mt-2.5 text-xs leading-[1.55] text-alabaster/90">
+                      {activeGoal.reason}
+                    </p>
+
+                    <div className="mt-2.5 flex flex-wrap gap-1.5">
+                      {activeGoal.editionKeys.map((k) => {
+                        const ed = getEditionByKey(k);
+                        if (!ed) return null;
+                        return (
+                          <Link
+                            key={k}
+                            href={ed.href}
+                            onClick={markSeenAndClose}
+                            className="pressable inline-flex items-center gap-1 rounded-full border hairline-gold bg-obsidian-deep px-3 py-1 text-xs font-semibold text-gold-bright hover:border-gold hover:bg-gold hover:text-obsidian-deep"
+                          >
+                            <span>{ed.fullLabel}</span>
+                            <ArrowUpRight className="h-3 w-3" strokeWidth={1.85} />
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
+                {!currentStep.includeMatcher && (
+                  <div className="mt-3.5 rounded-[12px] border border-rule-subtle bg-obsidian-deep px-3.5 py-2.5 text-xs leading-[1.55] text-gold-bright">
+                    {currentStep.actionHint}
+                  </div>
+                )}
+
+                {/* Progress Dots + Navigation Footer */}
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-rule-subtle pt-4">
+                  <div className="flex items-center gap-1.5" aria-hidden="true">
+                    {TOUR_STEPS.map((st, idx) => (
+                      <button
+                        key={st.id}
+                        type="button"
+                        onClick={() => setStepIndex(idx)}
+                        tabIndex={-1}
+                        className={`h-1.5 rounded-full transition-all ${
+                          idx === stepIndex ? "w-6 bg-gold" : "w-2 bg-graphite-hover"
+                        }`}
+                      />
+                    ))}
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={markSeenAndClose}
+                      className="cursor-pointer px-2.5 py-2 text-xs font-medium text-stone hover:text-alabaster"
+                    >
+                      Skip
+                    </button>
+
+                    {stepIndex > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => setStepIndex((i) => i - 1)}
+                        className="pressable inline-flex cursor-pointer items-center gap-1 rounded-full border hairline-gold bg-basalt px-3.5 py-2 text-xs font-medium text-alabaster hover:border-gold"
+                      >
+                        <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
+                        <span>Back</span>
+                      </button>
+                    )}
+
+                    {stepIndex < TOUR_STEPS.length - 1 ? (
+                      <button
+                        type="button"
+                        onClick={() => setStepIndex((i) => i + 1)}
+                        className="pressable inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-gold px-4 py-2 text-xs font-semibold text-obsidian-deep hover:bg-gold-bright"
+                      >
+                        <span>Next Step</span>
+                        <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.85} />
+                      </button>
+                    ) : (
+                      <div className="flex items-center gap-2">
+                        <Link
+                          href="/editions"
+                          onClick={markSeenAndClose}
+                          className="pressable inline-flex items-center gap-1.5 rounded-full border hairline-gold bg-basalt px-3.5 py-2 text-xs font-semibold text-gold-bright hover:border-gold"
+                        >
+                          <LayoutGrid className="h-3.5 w-3.5" strokeWidth={1.75} />
+                          <span>All 12 Gallery</span>
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={markSeenAndClose}
+                          className="pressable inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-gold px-4 py-2 text-xs font-semibold text-obsidian-deep hover:bg-gold-bright"
+                        >
+                          <Check className="h-3.5 w-3.5" strokeWidth={2} />
+                          <span>Done</span>
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            ) : (
+              /* DEDICATED INTERACTIVE THEME FINDER MODE */
+              <div className="mt-4">
+                <h2 className="font-display text-2xl leading-[1.12] text-alabaster">
+                  Find Your Ideal HAE Services Edition
+                </h2>
+                <p className="mt-1.5 text-sm text-stone">
+                  Select what best describes your brand or client pitch to see the
+                  recommended portfolio templates right away:
+                </p>
+
+                <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  {MATCHER_OPTIONS.map((opt) => {
+                    const active = opt.id === selectedGoal;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => setSelectedGoal(opt.id)}
+                        aria-pressed={active}
+                        className={`pressable cursor-pointer rounded-[14px] border p-3 text-left transition-colors ${
+                          active
+                            ? "border-gold bg-gold/15"
+                            : "border-rule-subtle bg-basalt hover:border-gold"
+                        }`}
+                      >
+                        <div className="text-xs font-semibold text-alabaster">
+                          {opt.label}
+                        </div>
+                        <div className="mt-0.5 text-[11px] text-stone-dim">
+                          {opt.subtitle}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="mt-4 rounded-[16px] border hairline-gold bg-basalt p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-mono text-xs text-gold">
+                      TOP MATCHES FOR {activeGoal.label.toUpperCase()}
+                    </span>
+                    <span className="font-mono text-[11px] text-stone-dim">
+                      Click any to open live
+                    </span>
+                  </div>
+                  <p className="mt-1.5 text-xs leading-[1.6] text-stone">
+                    {activeGoal.reason}
+                  </p>
+
+                  <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
+                    {activeGoal.editionKeys.map((k, idx) => {
+                      const ed = getEditionByKey(k);
+                      if (!ed) return null;
+                      return (
+                        <Link
+                          key={k}
+                          href={ed.href}
+                          onClick={markSeenAndClose}
+                          className={`pressable flex flex-col justify-between rounded-[12px] border p-3 transition-colors ${
+                            idx === 0
+                              ? "border-gold bg-gold text-obsidian-deep hover:bg-gold-bright"
+                              : "hairline-gold bg-obsidian-deep text-alabaster hover:border-gold"
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-1">
+                            <span
+                              className={`font-mono text-[11px] ${
+                                idx === 0 ? "text-obsidian-deep/80" : "text-gold"
+                              }`}
+                            >
+                              {idx === 0 ? "BEST FIT" : `OPTION ${idx + 1}`}
+                            </span>
+                            <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.85} />
+                          </div>
+                          <div className="mt-1.5 text-sm font-semibold">
+                            {ed.fullLabel}
+                          </div>
+                          <div
+                            className={`mt-0.5 text-[11px] ${
+                              idx === 0 ? "text-obsidian-deep/80" : "text-stone-dim"
+                            }`}
+                          >
+                            {ed.styleTags[0]}
+                          </div>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-rule-subtle pt-4">
+                  <button
+                    type="button"
+                    onClick={() => openTourAt("tour", 0)}
+                    className="pressable inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-gold-bright hover:underline"
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.75} />
+                    <span>Start 5-Step Walkthrough</span>
+                  </button>
+
+                  <div className="flex items-center gap-2">
+                    <Link
+                      href="/editions"
+                      onClick={markSeenAndClose}
+                      className="pressable inline-flex items-center gap-1.5 rounded-full border hairline-gold bg-basalt px-4 py-2 text-xs font-semibold text-alabaster hover:border-gold"
+                    >
+                      <LayoutGrid className="h-3.5 w-3.5 text-gold" strokeWidth={1.75} />
+                      <span>Compare All 12</span>
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={markSeenAndClose}
+                      className="pressable cursor-pointer rounded-full bg-gold px-4 py-2 text-xs font-semibold text-obsidian-deep hover:bg-gold-bright"
+                    >
+                      Close
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+    </>
+  );
+}

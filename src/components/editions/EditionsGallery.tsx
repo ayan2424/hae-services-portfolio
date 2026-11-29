@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Compass, SlidersHorizontal } from "lucide-react";
 import { EditionShellHeader } from "@/components/EditionShellHeader";
 import { Footer } from "@/components/Footer";
+import { triggerPlatformTour } from "@/components/PlatformTour";
 import {
   ALL_EDITIONS,
   EDITION_CATEGORIES,
@@ -75,11 +76,30 @@ export function EditionsGallery() {
               bloat and sharing your single editable data source.
             </p>
 
-            {/* Category Filters */}
+            {/* Quick Concierge Actions + Category Filters */}
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={() => triggerPlatformTour("tour")}
+                className="pressable inline-flex cursor-pointer items-center gap-2 whitespace-nowrap bg-gold px-5 py-2.5 text-xs font-semibold text-obsidian-deep hover:bg-gold-bright sm:text-sm"
+              >
+                <Compass className="h-4 w-4" strokeWidth={1.8} />
+                <span>Start Step-by-Step Guide</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => triggerPlatformTour("matcher")}
+                className="pressable inline-flex cursor-pointer items-center gap-2 whitespace-nowrap border hairline-gold bg-basalt px-5 py-2.5 text-xs font-semibold text-gold-bright hover:border-gold sm:text-sm"
+              >
+                <SlidersHorizontal className="h-4 w-4" strokeWidth={1.75} />
+                <span>Help Me Choose a Theme</span>
+              </button>
+            </div>
+
             <div
               role="group"
               aria-label="Filter editions by design category"
-              className="mt-8 flex flex-wrap gap-2"
+              className="mt-5 flex flex-wrap gap-2"
             >
               {EDITION_CATEGORIES.map((cat) => {
                 const active = category === cat.id;

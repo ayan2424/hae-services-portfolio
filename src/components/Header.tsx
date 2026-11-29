@@ -72,6 +72,7 @@ export function Header({ onCommissionClick }: HeaderProps) {
 
         <button
           type="button"
+          data-tour="mobile-menu-trigger"
           onClick={() => setMobileOpen((open) => !open)}
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav-drawer"
