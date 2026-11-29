@@ -73,7 +73,13 @@ export function Header({ onCommissionClick }: HeaderProps) {
         <button
           type="button"
           data-tour="mobile-menu-trigger"
-          onClick={() => setMobileOpen((open) => !open)}
+          onClick={() =>
+            setMobileOpen((open) => {
+              const next = !open;
+              if (next) window.dispatchEvent(new CustomEvent("hae:switcher-opened"));
+              return next;
+            })
+          }
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav-drawer"
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
@@ -90,28 +96,26 @@ export function Header({ onCommissionClick }: HeaderProps) {
       {mobileOpen && (
         <div
           id="mobile-nav-drawer"
-          className="border-t hairline-gold bg-obsidian-deep px-5 py-6 md:hidden"
+          className="border-t hairline-gold bg-obsidian-deep px-5 py-5 md:hidden"
         >
-          <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
+          <EditionSwitcher
+            active="folio"
+            shape="sharp"
+            mobile
+            onNavigate={() => setMobileOpen(false)}
+          />
+          <nav aria-label="Mobile navigation" className="mt-3 flex flex-col gap-1">
             {NAV_LINKS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="border-b border-rule-subtle py-3.5 text-base font-medium text-alabaster transition-colors hover:text-gold-bright"
+                className="border-b border-rule-subtle py-2.5 text-sm font-medium text-alabaster transition-colors hover:text-gold-bright"
               >
                 {item.label}
               </a>
             ))}
           </nav>
-          <div className="mt-4">
-            <EditionSwitcher
-              active="folio"
-              shape="sharp"
-              mobile
-              onNavigate={() => setMobileOpen(false)}
-            />
-          </div>
 
           <button
             type="button"

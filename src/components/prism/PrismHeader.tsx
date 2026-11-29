@@ -74,7 +74,13 @@ export function PrismHeader({ onCommissionClick }: PrismHeaderProps) {
         <button
           type="button"
           data-tour="mobile-menu-trigger"
-          onClick={() => setMobileOpen((open) => !open)}
+          onClick={() =>
+            setMobileOpen((open) => {
+              const next = !open;
+              if (next) window.dispatchEvent(new CustomEvent("hae:switcher-opened"));
+              return next;
+            })
+          }
           aria-expanded={mobileOpen}
           aria-controls="prism-mobile-drawer"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
@@ -91,29 +97,27 @@ export function PrismHeader({ onCommissionClick }: PrismHeaderProps) {
       {mobileOpen && (
         <div
           id="prism-mobile-drawer"
-          className="mt-2 rounded-[18px] border hairline-gold bg-basalt p-5 md:hidden"
+          className="mt-2 rounded-[18px] border hairline-gold bg-basalt p-4 md:hidden"
         >
-          <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
+          <EditionSwitcher
+            active="prism"
+            shape="pill"
+            mobile
+            onNavigate={() => setMobileOpen(false)}
+          />
+
+          <nav aria-label="Mobile navigation" className="mt-3 flex flex-col gap-1">
             {PRISM_NAV.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="border-b border-rule-subtle py-3 text-base font-medium text-alabaster hover:text-gold-bright"
+                className="border-b border-rule-subtle py-2.5 text-sm font-medium text-alabaster hover:text-gold-bright"
               >
                 {item.label}
               </a>
             ))}
           </nav>
-
-          <div className="mt-4">
-            <EditionSwitcher
-              active="prism"
-              shape="pill"
-              mobile
-              onNavigate={() => setMobileOpen(false)}
-            />
-          </div>
 
           <button
             type="button"

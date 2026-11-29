@@ -97,7 +97,13 @@ export function AtelierExperience() {
           <button
             type="button"
             data-tour="mobile-menu-trigger"
-            onClick={() => setMobileOpen((o) => !o)}
+            onClick={() =>
+              setMobileOpen((o) => {
+                const next = !o;
+                if (next) window.dispatchEvent(new CustomEvent("hae:switcher-opened"));
+                return next;
+              })
+            }
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
             className="pressable inline-flex h-10 w-10 cursor-pointer items-center justify-center border hairline-gold bg-basalt text-alabaster md:hidden"
@@ -112,26 +118,24 @@ export function AtelierExperience() {
 
         {mobileOpen && (
           <div className="border-t hairline-gold bg-obsidian-deep px-5 py-5 md:hidden">
-            <nav className="flex flex-col gap-1">
+            <EditionSwitcher
+              active="atelier"
+              shape="sharp"
+              mobile
+              onNavigate={() => setMobileOpen(false)}
+            />
+            <nav className="mt-3 flex flex-col gap-1">
               {ATELIER_NAV.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="border-b border-rule-subtle py-3 text-base font-medium text-alabaster"
+                  className="border-b border-rule-subtle py-2.5 text-sm font-medium text-alabaster"
                 >
                   {item.label}
                 </a>
               ))}
             </nav>
-            <div className="mt-4">
-              <EditionSwitcher
-                active="atelier"
-                shape="sharp"
-                mobile
-                onNavigate={() => setMobileOpen(false)}
-              />
-            </div>
             <button
               type="button"
               onClick={() => {

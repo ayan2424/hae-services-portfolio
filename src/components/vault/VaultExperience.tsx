@@ -97,7 +97,13 @@ export function VaultExperience() {
           <button
             type="button"
             data-tour="mobile-menu-trigger"
-            onClick={() => setMobileOpen((o) => !o)}
+            onClick={() =>
+              setMobileOpen((o) => {
+                const next = !o;
+                if (next) window.dispatchEvent(new CustomEvent("hae:switcher-opened"));
+                return next;
+              })
+            }
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             className="pressable inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border hairline-gold bg-obsidian-deep text-alabaster md:hidden"
@@ -111,27 +117,25 @@ export function VaultExperience() {
         </div>
 
         {mobileOpen && (
-          <div className="mt-2 rounded-[18px] border hairline-gold bg-basalt p-5 md:hidden">
-            <nav className="flex flex-col gap-1">
+          <div className="mt-2 rounded-[18px] border hairline-gold bg-basalt p-4 md:hidden">
+            <EditionSwitcher
+              active="vault"
+              shape="pill"
+              mobile
+              onNavigate={() => setMobileOpen(false)}
+            />
+            <nav className="mt-3 flex flex-col gap-1">
               {VAULT_NAV.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="border-b border-rule-subtle py-3 text-base font-medium text-alabaster"
+                  className="border-b border-rule-subtle py-2.5 text-sm font-medium text-alabaster"
                 >
                   {item.label}
                 </a>
               ))}
             </nav>
-            <div className="mt-4">
-              <EditionSwitcher
-                active="vault"
-                shape="pill"
-                mobile
-                onNavigate={() => setMobileOpen(false)}
-              />
-            </div>
             <button
               type="button"
               onClick={() => {

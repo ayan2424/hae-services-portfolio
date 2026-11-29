@@ -98,7 +98,13 @@ export function EditionShellHeader({
           <button
             type="button"
             data-tour="mobile-menu-trigger"
-            onClick={() => setMobileOpen((v) => !v)}
+            onClick={() =>
+              setMobileOpen((v) => {
+                const next = !v;
+                if (next) window.dispatchEvent(new CustomEvent("hae:switcher-opened"));
+                return next;
+              })
+            }
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             className="pressable inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border hairline-gold bg-obsidian-deep text-alabaster hover:border-gold md:hidden"
@@ -112,27 +118,25 @@ export function EditionShellHeader({
         </div>
 
         {mobileOpen && (
-          <div className="mt-2 rounded-[18px] border hairline-gold bg-basalt p-5 md:hidden">
-            <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
+          <div className="mt-2 rounded-[18px] border hairline-gold bg-basalt p-4 md:hidden">
+            <EditionSwitcher
+              active={active}
+              shape="pill"
+              mobile
+              onNavigate={() => setMobileOpen(false)}
+            />
+            <nav aria-label="Mobile navigation" className="mt-3 flex flex-col gap-1">
               {navItems.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="border-b border-rule-subtle py-3 text-base font-medium text-alabaster hover:text-gold-bright"
+                  className="border-b border-rule-subtle py-2.5 text-sm font-medium text-alabaster hover:text-gold-bright"
                 >
                   {item.label}
                 </a>
               ))}
             </nav>
-            <div className="mt-4">
-              <EditionSwitcher
-                active={active}
-                shape="pill"
-                mobile
-                onNavigate={() => setMobileOpen(false)}
-              />
-            </div>
             <button
               type="button"
               onClick={() => {
@@ -211,7 +215,14 @@ export function EditionShellHeader({
 
         <button
           type="button"
-          onClick={() => setMobileOpen((v) => !v)}
+          data-tour="mobile-menu-trigger"
+          onClick={() =>
+            setMobileOpen((v) => {
+              const next = !v;
+              if (next) window.dispatchEvent(new CustomEvent("hae:switcher-opened"));
+              return next;
+            })
+          }
           aria-expanded={mobileOpen}
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           className={`pressable inline-flex h-10 w-10 cursor-pointer items-center justify-center bg-basalt text-alabaster md:hidden ${
@@ -228,30 +239,28 @@ export function EditionShellHeader({
 
       {mobileOpen && (
         <div
-          className={`bg-obsidian-deep px-5 py-6 md:hidden ${
+          className={`bg-obsidian-deep px-5 py-5 md:hidden ${
             isBrutal ? "border-t-2 border-gold" : "border-t hairline-gold"
           }`}
         >
-          <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
+          <EditionSwitcher
+            active={active}
+            shape={isBrutal ? "brutal" : "sharp"}
+            mobile
+            onNavigate={() => setMobileOpen(false)}
+          />
+          <nav aria-label="Mobile navigation" className="mt-3 flex flex-col gap-1">
             {navItems.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="border-b border-rule-subtle py-3.5 text-base font-medium text-alabaster hover:text-gold-bright"
+                className="border-b border-rule-subtle py-2.5 text-sm font-medium text-alabaster hover:text-gold-bright"
               >
                 {item.label}
               </a>
             ))}
           </nav>
-          <div className="mt-4">
-            <EditionSwitcher
-              active={active}
-              shape={isBrutal ? "brutal" : "sharp"}
-              mobile
-              onNavigate={() => setMobileOpen(false)}
-            />
-          </div>
           <button
             type="button"
             onClick={() => {

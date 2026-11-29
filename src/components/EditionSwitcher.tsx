@@ -21,6 +21,9 @@ interface EditionSwitcherProps {
   onNavigate?: () => void;
 }
 
+export const SWITCHER_OPENED_EVENT = "hae:switcher-opened";
+export const OPEN_SWITCHER_COMMAND = "hae:open-switcher";
+
 export function EditionSwitcher({
   active,
   shape = "sharp",
@@ -36,7 +39,14 @@ export function EditionSwitcher({
   const isNonFlagship = Boolean(currentDef && !currentDef.flagship);
 
   useEffect(() => {
+    const onOpenCommand = () => setOpen(true);
+    window.addEventListener(OPEN_SWITCHER_COMMAND, onOpenCommand);
+    return () => window.removeEventListener(OPEN_SWITCHER_COMMAND, onOpenCommand);
+  }, []);
+
+  useEffect(() => {
     if (!open) return;
+    window.dispatchEvent(new CustomEvent(SWITCHER_OPENED_EVENT));
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
@@ -60,6 +70,7 @@ export function EditionSwitcher({
     return (
       <div
         role="group"
+        data-tour="mobile-edition-grid"
         aria-label="Switch HAE Services portfolio edition"
         className={`space-y-2 ${
           isPill
@@ -153,6 +164,7 @@ export function EditionSwitcher({
 
         <button
           type="button"
+          data-tour="edition-switcher-toggle"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-haspopup="menu"
@@ -180,6 +192,7 @@ export function EditionSwitcher({
       {open && (
         <div
           role="menu"
+          data-tour="edition-switcher-menu"
           aria-label="All 12 HAE Services portfolio editions"
           className={`specimen-stage-enter absolute top-full right-0 z-50 mt-2.5 w-[min(92vw,680px)] border ${
             isBrutal ? "border-2 border-gold brutal-gold" : "hairline-gold"

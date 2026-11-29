@@ -242,7 +242,13 @@ export function OsExperience() {
             <button
               type="button"
               data-tour="mobile-menu-trigger"
-              onClick={() => setMobileMenuOpen((v) => !v)}
+              onClick={() =>
+                setMobileMenuOpen((v) => {
+                  const next = !v;
+                  if (next) window.dispatchEvent(new CustomEvent("hae:switcher-opened"));
+                  return next;
+                })
+              }
               aria-expanded={mobileMenuOpen}
               aria-label={mobileMenuOpen ? "Close editions menu" : "Open editions menu"}
               className="pressable inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border hairline-gold bg-obsidian-deep text-alabaster hover:border-gold md:hidden"
