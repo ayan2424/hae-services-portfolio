@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HA E-Services. Websites, apps and ebooks you can try first</title>
+<meta name="description" content="HA E-Services builds websites, online stores, web apps, mobile apps and ebooks for international clients, with SEO, social media and graphic design support.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · pre-emit critique: P5 H5 E4 S4 R5 V5
+   Variant C "Rotating Gold Word": Hello Monday + Fantasy + Active Theory.
+   Macrostructure: typographic manifesto hero, text-led index below.
+   Theme: custom, locked tokens from CONTENT.md. Enrichment: none, type only.
+   Audience: international clients. Use: start a project. Tone: austere. */
+:root{
+  --base:#0A0A0A; --surface:#1A1815; --surface-2:#211E1A; --divider:#2E2A23;
+  --gold:#C5A059; --ivory:#F5F1EA; --muted:#A8A29A; --input-border:#6E675C;
+  --error:#E08A7B;
+  --font-serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --font-sans:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --font-mono:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;
+  --ease-out:cubic-bezier(0.23,1,0.32,1);
+  --pad:clamp(1.25rem,5vw,4.5rem);
+  --max:1440px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:clip;scroll-behavior:smooth}
+body{background:var(--base);color:var(--ivory);font-family:var(--font-sans);font-size:1rem;line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased}
+::selection{background:var(--gold);color:var(--base)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip-link{position:fixed;top:-100px;left:1rem;z-index:60;background:var(--gold);color:var(--base);padding:.7rem 1.1rem;font-weight:600;text-decoration:none}
+.skip-link:focus{top:1rem}
+.wrap{max-width:var(--max);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+.mono{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.link-under{color:var(--ivory);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;text-decoration-color:var(--gold);display:inline-flex;align-items:center;min-height:44px;transition:color .2s var(--ease-out)}
+.link-under:hover{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.8rem 1.6rem;font-family:var(--font-sans);font-size:.95rem;font-weight:600;text-decoration:none;border:1px solid var(--gold);border-radius:2px;cursor:pointer;white-space:nowrap;transition:background .2s var(--ease-out),color .2s var(--ease-out),transform .15s var(--ease-out)}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:var(--gold);color:var(--base)}
+.btn-gold:hover{background:var(--ivory);border-color:var(--ivory)}
+.btn-ghost{background:transparent;color:var(--ivory);border-color:var(--input-border)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ---------- Nav ---------- */
+.site-nav{position:fixed;inset:0 0 auto 0;z-index:50;background:color-mix(in srgb,var(--base) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .25s var(--ease-out)}
+.site-nav.is-scrolled{border-bottom-color:var(--divider)}
+.nav-inner{display:flex;align-items:center;gap:2.5rem;min-height:68px}
+.wordmark{font-family:var(--font-serif);font-size:1.45rem;font-weight:600;letter-spacing:.01em;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
+.wordmark .ha{color:var(--gold)}
+.nav-links{display:flex;gap:2rem;margin-left:auto}
+.nav-links a{font-size:.9rem;color:var(--muted);text-decoration:underline;text-underline-offset:5px;text-decoration-color:transparent;display:inline-flex;align-items:center;min-height:44px;transition:color .2s var(--ease-out),text-decoration-color .2s var(--ease-out)}
+.nav-links a:hover{color:var(--ivory);text-decoration-color:var(--gold)}
+.nav-cta{min-height:44px;padding:.55rem 1.2rem;font-size:.88rem}
+.nav-toggle{display:none;margin-left:auto;width:48px;height:48px;background:none;border:0;color:var(--ivory);cursor:pointer;align-items:center;justify-content:center}
+.nav-toggle svg{width:26px;height:26px}
+.mobile-menu{border-top:1px solid var(--divider);background:var(--base)}
+.mobile-menu-inner{display:flex;flex-direction:column;padding-top:.5rem;padding-bottom:1.5rem}
+.mobile-menu-inner a:not(.btn){font-family:var(--font-serif);font-size:2rem;font-weight:500;text-decoration:none;padding:.55rem 0;border-bottom:1px solid var(--divider);display:flex;align-items:center;min-height:56px}
+.mobile-menu-cta{margin-top:1.25rem}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:7.5rem 0 6.5rem;text-align:center}
+.hero-center{max-width:1100px;margin:0 auto;padding:0 var(--pad);width:100%}
+.hero-line{font-size:clamp(1.05rem,2.2vw,1.5rem);font-weight:500;letter-spacing:.02em;color:var(--ivory)}
+.hero-word{display:grid;justify-items:center;margin:.4rem 0 .2rem}
+.hero-word .word{grid-area:1/1;font-family:var(--font-serif);font-weight:500;font-size:clamp(3.6rem,18.5vw,11.5rem);line-height:1.02;letter-spacing:-.01em;color:var(--gold);opacity:0;transform:translateY(.18em);transition:opacity .55s var(--ease-out),transform .55s var(--ease-out);pointer-events:none;white-space:nowrap}
+.hero-word .word.is-active{opacity:1;transform:translateY(0)}
+.hero-word .word.is-leaving{opacity:0;transform:translateY(-.18em)}
+.hero-sub{max-width:37rem;margin:2rem auto 0;color:var(--muted);font-size:1.02rem;text-wrap:pretty}
+.hero-actions{display:flex;gap:1.75rem;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:2.25rem}
+.corner{position:absolute;font-family:var(--font-mono);font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);line-height:1.9;max-width:16rem}
+.corner b{color:var(--ivory);font-weight:500}
+.corner-tl{top:6rem;left:var(--pad);text-align:left}
+.corner-tr{top:6rem;right:var(--pad);text-align:right}
+.corner-bl{bottom:2rem;left:var(--pad);text-align:left}
+.corner-br{bottom:2rem;right:var(--pad);text-align:right}
+.scroll-cue{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;color:var(--muted);text-decoration:none}
+.scroll-cue svg{width:14px;height:14px;color:var(--gold);animation:cue 2.4s var(--ease-out) infinite}
+.scroll-cue:hover{color:var(--ivory)}
+@keyframes cue{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+
+/* ---------- Sections ---------- */
+.section{padding:clamp(5rem,11vw,9.5rem) 0}
+.section + .section{border-top:1px solid var(--divider)}
+.giant{font-family:var(--font-serif);font-weight:500;font-size:clamp(2.9rem,8.5vw,7.5rem);line-height:1.02;letter-spacing:-.01em;text-wrap:balance;overflow-wrap:anywhere}
+.outline-word{color:var(--gold)}
+@supports ((-webkit-text-stroke:1px black)){
+  .outline-word{color:transparent;-webkit-text-stroke:1.5px var(--gold)}
+}
+.section-note{color:var(--muted);max-width:36rem;margin-top:1.5rem;text-wrap:pretty}
+
+/* Work: text-led numbered list */
+.work-list{margin-top:clamp(3rem,6vw,5rem);border-top:1px solid var(--divider)}
+.work-item{display:grid;grid-template-columns:4.5rem 1fr auto;gap:1rem 2rem;padding:2.4rem 0;border-bottom:1px solid var(--divider);align-items:start}
+.work-num{font-family:var(--font-mono);font-size:.85rem;color:var(--gold);padding-top:.9rem}
+.work-item h3{font-family:var(--font-serif);font-weight:500;font-size:clamp(2rem,4.6vw,3.6rem);line-height:1.05;transition:color .25s var(--ease-out),transform .35s var(--ease-out)}
+.work-item:hover h3{color:var(--gold);transform:translateX(10px)}
+.work-desc{color:var(--muted);max-width:34rem;margin-top:.7rem;text-wrap:pretty}
+.work-meta{text-align:right;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);line-height:2;padding-top:.9rem;white-space:nowrap}
+.work-meta .tag{color:var(--gold)}
+.work-link{font-size:.92rem;margin-top:.4rem}
+
+/* Services: quiet numbered index */
+.services-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap}
+.services-head h2{font-family:var(--font-serif);font-weight:500;font-size:clamp(2.4rem,5.5vw,4.5rem);line-height:1.05}
+.services-head p{color:var(--muted);max-width:24rem;text-wrap:pretty}
+.svc-list{margin-top:clamp(2.5rem,5vw,4rem);border-top:1px solid var(--divider)}
+.svc-heading{font-weight:inherit}
+.svc-toggle{width:100%;display:grid;grid-template-columns:4.5rem 1fr 1.2fr 44px;gap:1rem 2rem;align-items:center;text-align:left;background:none;border:0;border-bottom:1px solid var(--divider);color:var(--ivory);font-family:var(--font-sans);cursor:pointer;padding:1.35rem 0;min-height:64px}
+.svc-num{font-family:var(--font-mono);font-size:.85rem;color:var(--gold)}
+.svc-title{font-family:var(--font-serif);font-weight:500;font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.1;transition:color .2s var(--ease-out)}
+.svc-toggle:hover .svc-title,.svc-toggle[aria-expanded="true"] .svc-title{color:var(--gold)}
+.svc-outcome{color:var(--muted);font-size:.95rem;line-height:1.55;text-wrap:pretty}
+.svc-icon{width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--muted);justify-self:end}
+.svc-icon svg{width:18px;height:18px;transition:transform .3s var(--ease-out)}
+.svc-toggle[aria-expanded="true"] .svc-icon{color:var(--gold)}
+.svc-toggle[aria-expanded="true"] .svc-icon svg{transform:rotate(45deg)}
+.svc-panel{border-bottom:1px solid var(--divider)}
+.svc-panel[hidden]{display:none}
+.svc-body{display:grid;grid-template-columns:4.5rem 1fr;gap:0 2rem;padding:1.75rem 0 2.25rem;animation:fade .35s var(--ease-out)}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.svc-deliverables{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem 3rem;max-width:56rem}
+.svc-deliverables li{color:var(--muted);font-size:.97rem;padding-left:1.4rem;position:relative;text-wrap:pretty}
+.svc-deliverables li::before{content:"";position:absolute;left:0;top:.62em;width:.55rem;height:1px;background:var(--gold)}
+
+/* Process */
+.process-list{list-style:none;margin-top:clamp(3rem,6vw,5rem);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.5rem}
+.process-step{border-top:1px solid var(--divider);padding-top:1.5rem}
+.process-num{font-family:var(--font-mono);font-size:.85rem;color:var(--gold)}
+.process-step h3{font-family:var(--font-serif);font-weight:500;font-size:1.65rem;line-height:1.15;margin:.9rem 0 .7rem}
+.process-step p{color:var(--muted);font-size:.96rem;text-wrap:pretty}
+.process-receive{margin-top:1.1rem;color:var(--ivory)!important;font-size:.92rem}
+.process-receive span{display:block;font-family:var(--font-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:.3rem}
+
+/* Proof ledger */
+.proof-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(2.5rem,6vw,6rem)}
+.proof-intro h2{font-family:var(--font-serif);font-weight:500;font-size:clamp(2.2rem,4.5vw,3.6rem);line-height:1.08;text-wrap:balance}
+.proof-intro p{color:var(--muted);margin-top:1.25rem;max-width:22rem;text-wrap:pretty}
+.ledger{border-top:1px solid var(--divider)}
+.ledger-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:1rem 2.5rem;padding:1.6rem 0;border-bottom:1px solid var(--divider)}
+.ledger dt{font-family:var(--font-serif);font-weight:500;font-size:1.4rem;line-height:1.2}
+.ledger dd{color:var(--muted);font-size:.97rem;text-wrap:pretty}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(3rem,7vw,7rem);margin-top:clamp(3rem,6vw,5rem)}
+.field{margin-bottom:2rem}
+.field label{display:block;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:.35rem}
+.field input,.field select,.field textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--input-border);border-radius:0;color:var(--ivory);font-family:var(--font-sans);font-size:1.05rem;padding:.7rem 0;min-height:48px;transition:border-color .2s var(--ease-out)}
+.field textarea{resize:vertical;line-height:1.55}
+.field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M5 9l7 7 7-7' stroke='%23C5A059' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .25rem center;padding-right:2rem;cursor:pointer}
+.field select option{background:var(--surface);color:var(--ivory)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-bottom-color:var(--gold)}
+.field [aria-invalid="true"]{border-bottom-color:var(--error)}
+.field-hint{color:var(--muted);font-size:.88rem;margin-top:.5rem}
+.field-error{color:var(--error);font-size:.9rem;margin-top:.5rem}
+.contact-preview-note{color:var(--muted);font-size:.9rem;margin-top:1.1rem}
+.contact-success{border:1px solid var(--divider);padding:2.5rem}
+.contact-success-title{font-family:var(--font-serif);font-weight:500;font-size:2rem;line-height:1.15;margin-bottom:1rem}
+.contact-success p{color:var(--muted);max-width:30rem;text-wrap:pretty}
+.contact-success .btn{margin-top:1.75rem}
+.contact-aside h3{font-family:var(--font-mono);font-size:.72rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem}
+.next-list{list-style:none}
+.next-list li{display:grid;grid-template-columns:3rem 1fr;gap:1rem;padding:1.15rem 0;border-top:1px solid var(--divider)}
+.next-num{font-family:var(--font-mono);font-size:.82rem;color:var(--gold);padding-top:.15rem}
+.next-list p{color:var(--muted);font-size:.97rem;text-wrap:pretty}
+.contact-timezone{color:var(--muted);font-size:.95rem;margin-top:1.75rem;max-width:24rem;text-wrap:pretty}
+.contact-timezone b{color:var(--ivory);font-weight:500}
+
+/* Footer */
+.footer{border-top:1px solid var(--divider);padding:clamp(3.5rem,7vw,6rem) 0 2.5rem}
+.footer-giant{font-family:var(--font-serif);font-weight:500;font-size:clamp(2.6rem,12.8vw,12.5rem);line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.footer-giant .ha{color:var(--gold)}
+.footer-row{display:flex;justify-content:space-between;align-items:center;gap:1.5rem 3rem;flex-wrap:wrap;margin-top:3rem;padding-top:1.75rem;border-top:1px solid var(--divider)}
+.footer-line{color:var(--muted);font-size:.95rem;max-width:26rem}
+.footer-nav{display:flex;gap:1.75rem;flex-wrap:wrap}
+.footer-nav a{color:var(--muted);font-size:.92rem;text-decoration:underline;text-underline-offset:5px;text-decoration-color:transparent;display:inline-flex;align-items:center;min-height:44px;transition:color .2s var(--ease-out),text-decoration-color .2s var(--ease-out)}
+.footer-nav a:hover{color:var(--ivory);text-decoration-color:var(--gold)}
+.footer-copy{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+/* Reveal (JS-gated, static fallback visible) */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out)}
+.js .reveal.is-in{opacity:1;transform:none}
+
+@media (max-width:1024px){
+  .process-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .svc-toggle{grid-template-columns:3.5rem 1fr 44px}
+  .svc-icon{grid-row:1;grid-column:3}
+  .svc-outcome{display:block;grid-column:2;font-size:.9rem;margin-top:.25rem}
+  .svc-body{grid-template-columns:3.5rem 1fr}
+}
+@media (max-width:820px){
+  .nav-links,.nav-cta{display:none}
+  .nav-toggle{display:flex}
+  .corner-tl,.corner-tr{display:none}
+  .corner-bl{max-width:11rem}
+  .work-item{grid-template-columns:2.6rem 1fr}
+  .work-meta{grid-column:2;text-align:left;padding-top:.2rem;line-height:1.9}
+  .proof-grid,.contact-grid{grid-template-columns:minmax(0,1fr)}
+  .ledger-row{grid-template-columns:minmax(0,1fr);gap:.4rem}
+}
+@media (max-width:560px){
+  .hero{padding:6.5rem 0 8rem}
+  .corner-bl{bottom:1.25rem}
+  .corner-br{bottom:1.25rem}
+  .corner-bl .corner-extra{display:none}
+  .process-list{grid-template-columns:minmax(0,1fr);gap:2rem}
+  .svc-deliverables{grid-template-columns:minmax(0,1fr)}
+  .svc-toggle{grid-template-columns:2.6rem 1fr 44px;gap:.75rem}
+  .svc-body{grid-template-columns:minmax(0,1fr)}
+  .work-item{gap:.5rem 1rem}
+  .hero-actions{gap:1.25rem}
+  .contact-success{padding:1.75rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+  .hero-word .word{opacity:0;transform:none}
+  .hero-word .word:first-child{opacity:1}
+  .work-item:hover h3{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-nav" id="site-nav">
+  <div class="wrap nav-inner">
+    <a class="wordmark" href="#top" aria-label="HA E-Services, home"><span class="ha">HA</span>&nbsp;E-Services</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-gold nav-cta" href="#contact">Start a project</a>
+    <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M3 8h18M3 16h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav class="wrap mobile-menu-inner" aria-label="Mobile">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+      <a class="btn btn-gold mobile-menu-cta" href="#contact">Start a project</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<!-- ============ Hero ============ -->
+<section class="hero" id="top" aria-labelledby="hero-heading">
+  <p class="corner corner-tl">Portfolio<br><b>Concept builds, 2026</b></p>
+  <p class="corner corner-tr">Based in Pakistan<br><b>PKT, working worldwide</b></p>
+  <div class="hero-center">
+    <h1 id="hero-heading" aria-label="We build websites, stores, apps, ebooks and brands you can judge before you hire us.">
+      <span aria-hidden="true">
+        <span class="hero-line">We build</span>
+        <span class="hero-word" id="hero-word">
+          <span class="word is-active">websites</span>
+          <span class="word">stores</span>
+          <span class="word">apps</span>
+          <span class="word">ebooks</span>
+          <span class="word">brands</span>
+        </span>
+        <span class="hero-line">you can judge before you hire us.</span>
+      </span>
+    </h1>
+    <p class="hero-sub">Websites, web and mobile apps and ebooks for international clients, with SEO, social media and design support. Try the concept builds first.</p>
+    <div class="hero-actions">
+      <a class="btn btn-gold" href="#contact">Start a project</a>
+      <a class="link-under" href="#work">See the concept work</a>
+    </div>
+  </div>
+  <p class="corner corner-bl">Web · Apps · Ebooks<span class="corner-extra"><br>SEO · Social · Design</span></p>
+  <p class="corner corner-br"><a class="scroll-cue" href="#work">Scroll
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12 4v16m0 0l-6-6m6 6l6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+</section>
+
+<!-- ============ Work ============ -->
+<section class="section" id="work" aria-labelledby="work-title">
+  <div class="wrap">
+    <h2 class="giant reveal" id="work-title">Selected <span class="outline-word">work</span></h2>
+    <p class="section-note reveal">Working concept builds, made to show how we design and build before any client work is claimed. Each one is labelled for what it is.</p>
+    <div class="work-list">
+      <article class="work-item reveal">
+        <p class="work-num" aria-hidden="true">01</p>
+        <div>
+          <h3>Atelier Storefront</h3>
+          <p class="work-desc">Product pages, cart, and a checkout flow built as a working demo, so the buying path can be tried end to end.</p>
+          <a class="link-under work-link" href="#contact">Start a similar project</a>
+        </div>
+        <p class="work-meta"><span class="tag">Concept build</span><br>Web Development, e-commerce<br>2026</p>
+      </article>
+      <article class="work-item reveal">
+        <p class="work-num" aria-hidden="true">02</p>
+        <div>
+          <h3>Operations Dashboard</h3>
+          <p class="work-desc">Orders, stock, and daily tasks in one admin view, with the screens connected to real data shapes behind them.</p>
+          <a class="link-under work-link" href="#contact">Start a similar project</a>
+        </div>
+        <p class="work-meta"><span class="tag">Concept build</span><br>Web App Development<br>2026</p>
+      </article>
+      <article class="work-item reveal">
+        <p class="work-num" aria-hidden="true">03</p>
+        <div>
+          <h3>Mobile Booking App</h3>
+          <p class="work-desc">Choosing a service, picking a time, and confirming a booking, designed as a short flow that works one-handed on a phone.</p>
+          <a class="link-under work-link" href="#contact">Start a similar project</a>
+        </div>
+        <p class="work-meta"><span class="tag">Concept build</span><br>App Development<br>2026</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Services ============ -->
+<section class="section" id="services" aria-labelledby="services-title">
+  <div class="wrap">
+    <div class="services-head reveal">
+      <h2 id="services-title">What we build</h2>
+      <p>Seven kinds of work, each priced and scoped in writing before it starts. Open a row to see what is included.</p>
+    </div>
+    <div class="svc-list" data-accordion>
+      <!-- rows injected pattern: button + panel; copy from shared spec -->
+      <div class="svc-item">
+        <h3 class="svc-heading"><button class="svc-toggle" type="button" id="svc-btn-1" aria-expanded="true" aria-controls="svc-panel-1">
+          <span class="svc-num" aria-hidden="true">01</span><span class="svc-title">Web Development</span>
+          <span class="svc-outcome">A site, or an online store, that explains what you sell and turns visits into enquiries or orders.</span>
+          <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        </button></h3>
+        <div class="svc-panel" id="svc-panel-1" role="region" aria-labelledby="svc-btn-1"><div class="svc-body"><span></span>
+          <ul class="svc-deliverables">
+            <li>Business and portfolio websites, designed page by page</li>
+            <li>Online stores with catalogue, cart, and card checkout</li>
+            <li>Mobile-first build, checked at phone and desktop widths</li>
+            <li>Contact forms, order emails, and enquiry routing</li>
+            <li>Domain and hosting setup, in your name</li>
+          </ul></div></div>
+      </div>
+      <div class="svc-item">
+        <h3 class="svc-heading"><button class="svc-toggle" type="button" id="svc-btn-2" aria-expanded="true" aria-controls="svc-panel-2">
+          <span class="svc-num" aria-hidden="true">02</span><span class="svc-title">Web App Development</span>
+          <span class="svc-outcome">A browser-based tool for the work your business runs on every day.</span>
+          <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        </button></h3>
+        <div class="svc-panel" id="svc-panel-2" role="region" aria-labelledby="svc-btn-2"><div class="svc-body"><span></span>
+          <ul class="svc-deliverables">
+            <li>Dashboards built around your real tasks</li>
+            <li>User accounts, roles, and permissions</li>
+            <li>Data entry, reporting, and exports</li>
+            <li>Connections to the services you already use</li>
+            <li>Testing against real data shapes before launch</li>
+          </ul></div></div>
+      </div>
+      <div class="svc-item">
+        <h3 class="svc-heading"><button class="svc-toggle" type="button" id="svc-btn-3" aria-expanded="true" aria-controls="svc-panel-3">
+          <span class="svc-num" aria-hidden="true">03</span><span class="svc-title">App Development</span>
+          <span class="svc-outcome">A mobile app with a short, clear flow your customers can finish on the move.</span>
+          <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        </button></h3>
+        <div class="svc-panel" id="svc-panel-3" role="region" aria-labelledby="svc-btn-3"><div class="svc-body"><span></span>
+          <ul class="svc-deliverables">
+            <li>App screens designed around one main task at a time</li>
+            <li>Accounts, bookings, orders, or content, as your idea needs</li>
+            <li>Push notifications and in-app messages where useful</li>
+            <li>Testing on real phone sizes before release</li>
+            <li>Store listing preparation and handover notes</li>
+          </ul></div></div>
+      </div>
+      <div class="svc-item">
+        <h3 class="svc-heading"><button class="svc-toggle" type="button" id="svc-btn-4" aria-expanded="true" aria-controls="svc-panel-4">
+          <span class="svc-num" aria-hidden="true">04</span><span class="svc-title">Ebooks</span>
+          <span class="svc-outcome">Your material shaped into an ebook that reads well on any screen.</span>
+          <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        </button></h3>
+        <div class="svc-panel" id="svc-panel-4" role="region" aria-labelledby="svc-btn-4"><div class="svc-body"><span></span>
+          <ul class="svc-deliverables">
+            <li>Cover design matched to the subject and audience</li>
+            <li>Chapter structure, headings, and contents page</li>
+            <li>Clean page layout for phones, tablets, and readers</li>
+            <li>Images, tables, and pull quotes set consistently</li>
+            <li>Final files ready to sell or share</li>
+          </ul></div></div>
+      </div>
+      <div class="svc-item">
+        <h3 class="svc-heading"><button class="svc-toggle" type="button" id="svc-btn-5" aria-expanded="true" aria-controls="svc-panel-5">
+          <span class="svc-num" aria-hidden="true">05</span><span class="svc-title">SEO</span>
+          <span class="svc-outcome">Your pages set up so search engines can find, read, and rank them.</span>
+          <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        </button></h3>
+        <div class="svc-panel" id="svc-panel-5" role="region" aria-labelledby="svc-btn-5"><div class="svc-body"><span></span>
+          <ul class="svc-deliverables">
+            <li>Keyword research tied to what you actually offer</li>
+            <li>Titles, descriptions, and headings written per page</li>
+            <li>Site structure, sitemap, and internal linking</li>
+            <li>Speed and mobile checks that affect rankings</li>
+            <li>A plain report of what changed and what to watch</li>
+          </ul></div></div>
+      </div>
+      <div class="svc-item">
+        <h3 class="svc-heading"><button class="svc-toggle" type="button" id="svc-btn-6" aria-expanded="true" aria-controls="svc-panel-6">
+          <span class="svc-num" aria-hidden="true">06</span><span class="svc-title">Social Media Marketing</span>
+          <span class="svc-outcome">A steady, planned presence on the platforms your customers already use.</span>
+          <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        </button></h3>
+        <div class="svc-panel" id="svc-panel-6" role="region" aria-labelledby="svc-btn-6"><div class="svc-body"><span></span>
+          <ul class="svc-deliverables">
+            <li>Content plan agreed a month at a time</li>
+            <li>Post designs and captions written for your audience</li>
+            <li>Profile setup and cleanup on each platform</li>
+            <li>Scheduling, so posting does not depend on memory</li>
+            <li>A simple monthly summary of what performed</li>
+          </ul></div></div>
+      </div>
+      <div class="svc-item">
+        <h3 class="svc-heading"><button class="svc-toggle" type="button" id="svc-btn-7" aria-expanded="true" aria-controls="svc-panel-7">
+          <span class="svc-num" aria-hidden="true">07</span><span class="svc-title">Graphic Design</span>
+          <span class="svc-outcome">Design work that looks like one brand, wherever it appears.</span>
+          <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 20 20" focusable="false"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        </button></h3>
+        <div class="svc-panel" id="svc-panel-7" role="region" aria-labelledby="svc-btn-7"><div class="svc-body"><span></span>
+          <ul class="svc-deliverables">
+            <li>Logo and brand marks, with usage notes</li>
+            <li>Social posts, banners, and ad creatives</li>
+            <li>Brochures, flyers, and presentation design</li>
+            <li>Packaging and print-ready artwork</li>
+            <li>Source files handed over with the final exports</li>
+          </ul></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Process ============ -->
+<section class="section" id="process" aria-labelledby="process-title">
+  <div class="wrap">
+    <h2 class="giant reveal" id="process-title">How it runs</h2>
+    <p class="section-note reveal">Four steps, written from your side of the table: what you receive at each one.</p>
+    <ol class="process-list">
+      <li class="process-step reveal">
+        <p class="process-num" aria-hidden="true">01</p>
+        <h3>Call</h3>
+        <p>We talk through the project, what it needs to do, and what a good result looks like for you. No obligation to continue after the call.</p>
+        <p class="process-receive"><span>You receive</span>A clear view of whether we are the right fit</p>
+      </li>
+      <li class="process-step reveal">
+        <p class="process-num" aria-hidden="true">02</p>
+        <h3>Written scope and price</h3>
+        <p>Before work starts, you get the scope in writing: what is included, what is not, the price, and how payment is staged.</p>
+        <p class="process-receive"><span>You receive</span>A scope and price you can hold us to</p>
+      </li>
+      <li class="process-step reveal">
+        <p class="process-num" aria-hidden="true">03</p>
+        <h3>Weekly preview</h3>
+        <p>While we build, you get a working link to try, not screenshots. You comment on the real thing, and changes are agreed before they are made.</p>
+        <p class="process-receive"><span>You receive</span>A working preview link every week</p>
+      </li>
+      <li class="process-step reveal">
+        <p class="process-num" aria-hidden="true">04</p>
+        <h3>Handover and support</h3>
+        <p>At launch, the finished work, files, and accounts are handed over in your name, with a support window agreed in the scope for fixes after launch.</p>
+        <p class="process-receive"><span>You receive</span>Full ownership and a named support window</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ Proof: commitments ledger ============ -->
+<section class="section" id="proof" aria-labelledby="proof-title">
+  <div class="wrap proof-grid">
+    <div class="proof-intro reveal">
+      <h2 id="proof-title">What we put in writing</h2>
+      <p>We would rather show commitments than claim numbers. These four are part of every scope we agree.</p>
+    </div>
+    <dl class="ledger reveal">
+      <div class="ledger-row"><dt>Ownership</dt><dd>The finished work, source files, domain, and accounts are yours, recorded in writing at handover.</dd></div>
+      <div class="ledger-row"><dt>Payment in stages</dt><dd>Payment is split across milestones you can check, tied to the previews you have tried.</dd></div>
+      <div class="ledger-row"><dt>Scope before work</dt><dd>Scope, price, and what is excluded are agreed in writing before building starts.</dd></div>
+      <div class="ledger-row"><dt>Support after launch</dt><dd>A post-launch support window is agreed in the scope, so fixes have a clear home.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============ Contact ============ -->
+<section class="section" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <!-- TODO (before launch): add real contact details here.
+         Real contact email: to be supplied by the owner.
+         WhatsApp number: to be supplied by the owner.
+         Do not invent either. The form below is a front-end preview only
+         and is not wired to a backend or inbox yet. -->
+    <h2 class="giant reveal" id="contact-title">Tell us what<br>to <span class="outline-word">build.</span></h2>
+    <div class="contact-grid">
+      <div>
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="field">
+            <label for="field-name">Your name</label>
+            <input id="field-name" name="name" type="text" autocomplete="name" aria-describedby="error-name">
+            <p class="field-error" id="error-name" hidden></p>
+          </div>
+          <div class="field">
+            <label for="field-email">Email address</label>
+            <input id="field-email" name="email" type="email" autocomplete="email" aria-describedby="error-email">
+            <p class="field-error" id="error-email" hidden></p>
+          </div>
+          <div class="field">
+            <label for="field-type">Project type</label>
+            <select id="field-type" name="project-type" aria-describedby="error-type">
+              <option value="">Choose one</option>
+              <option value="web-development">Web Development</option>
+              <option value="web-app-development">Web App Development</option>
+              <option value="app-development">App Development</option>
+              <option value="ebooks">Ebooks</option>
+              <option value="seo">SEO</option>
+              <option value="social-media-marketing">Social Media Marketing</option>
+              <option value="graphic-design">Graphic Design</option>
+              <option value="something-else">Something else</option>
+            </select>
+            <p class="field-error" id="error-type" hidden></p>
+          </div>
+          <div class="field">
+            <label for="field-details">Project details</label>
+            <textarea id="field-details" name="details" rows="5" aria-describedby="hint-details error-details"></textarea>
+            <p class="field-hint" id="hint-details">What it should do, who it is for, and any deadline you are working to.</p>
+            <p class="field-error" id="error-details" hidden></p>
+          </div>
+          <button class="btn btn-gold" type="submit">Send project details</button>
+          <p class="contact-preview-note">Preview form: messages are not sent yet. Real contact details will be added before launch.</p>
+        </form>
+        <div class="contact-success" id="contact-success" hidden>
+          <p class="contact-success-title" id="contact-success-title" tabindex="-1">Thank you. Your details are noted.</p>
+          <p>This is a preview form, so nothing has been sent yet. When the site launches, this is where your message will go through.</p>
+          <button class="btn btn-ghost" type="button" id="contact-again">Write another message</button>
+        </div>
+        <p class="visually-hidden" id="contact-live" aria-live="polite"></p>
+      </div>
+      <aside class="contact-aside" aria-labelledby="next-title">
+        <h3 id="next-title">What happens next</h3>
+        <ol class="next-list">
+          <li><p class="next-num" aria-hidden="true">01</p><p>We read your details and reply with questions, or a time for a call.</p></li>
+          <li><p class="next-num" aria-hidden="true">02</p><p>You get a written scope and price before any work starts.</p></li>
+          <li><p class="next-num" aria-hidden="true">03</p><p>If it fits, we agree a start date and the first preview milestone.</p></li>
+        </ol>
+        <p class="contact-timezone">Based in <b>Pakistan (PKT)</b>. Our working hours overlap with business hours in Europe and the USA, so calls can be scheduled in your working day.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p class="footer-giant" aria-hidden="true"><span class="ha">HA</span> E-Services</p>
+    <div class="footer-row">
+      <p class="footer-line">Websites, web apps, mobile apps, ebooks and digital marketing.</p>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#contact">Contact</a>
+      </nav>
+      <p class="footer-copy">&copy; <span data-year>2026</span> HA E-Services</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  "use strict";
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* Rotating gold word: vanilla, stacked grid, no layout shift */
+  var words = Array.prototype.slice.call(document.querySelectorAll('#hero-word .word'));
+  var idx = 0, timer = null;
+  function rotate(){
+    var current = words[idx];
+    idx = (idx + 1) % words.length;
+    var next = words[idx];
+    current.classList.remove('is-active');
+    current.classList.add('is-leaving');
+    next.classList.remove('is-leaving');
+    /* force reflow so the entering word transitions from below */
+    void next.offsetWidth;
+    next.classList.add('is-active');
+    window.setTimeout(function(){ current.classList.remove('is-leaving'); }, 600);
+  }
+  function startRotation(){
+    if (timer || reduced.matches || document.hidden) return;
+    timer = window.setInterval(rotate, 2400);
+  }
+  function stopRotation(){
+    if (timer){ window.clearInterval(timer); timer = null; }
+  }
+  if (words.length > 1){
+    startRotation();
+    document.addEventListener('visibilitychange', function(){
+      if (document.hidden) stopRotation(); else startRotation();
+    });
+    if (reduced.addEventListener) reduced.addEventListener('change', function(){
+      if (reduced.matches){
+        stopRotation();
+        words.forEach(function(w,i){ w.classList.toggle('is-active', i === 0); w.classList.remove('is-leaving'); });
+        idx = 0;
+      } else startRotation();
+    });
+  }
+
+  /* Nav scroll state + mobile menu */
+  var nav = document.getElementById('site-nav');
+  function onScroll(){ nav.classList.toggle('is-scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  var toggle = document.getElementById('nav-toggle');
+  var menu = document.getElementById('mobile-menu');
+  function setMenu(open){
+    menu.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  toggle.addEventListener('click', function(){ setMenu(menu.hidden); });
+  menu.addEventListener('click', function(e){ if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !menu.hidden){ setMenu(false); toggle.focus(); }
+  });
+
+  /* Services accordion: first open, others collapsed by JS (no-JS shows all) */
+  var toggles = Array.prototype.slice.call(document.querySelectorAll('.svc-toggle'));
+  function setPanel(btn, open){
+    btn.setAttribute('aria-expanded', String(open));
+    document.getElementById(btn.getAttribute('aria-controls')).hidden = !open;
+  }
+  toggles.forEach(function(btn, i){ setPanel(btn, i === 0); });
+  toggles.forEach(function(btn, i){
+    btn.addEventListener('click', function(){
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      toggles.forEach(function(b){ setPanel(b, false); });
+      if (!open) setPanel(btn, true);
+    });
+    btn.addEventListener('keydown', function(e){
+      var target = null;
+      if (e.key === 'ArrowDown') target = toggles[(i + 1) % toggles.length];
+      else if (e.key === 'ArrowUp') target = toggles[(i - 1 + toggles.length) % toggles.length];
+      else if (e.key === 'Home') target = toggles[0];
+      else if (e.key === 'End') target = toggles[toggles.length - 1];
+      if (target){ e.preventDefault(); target.focus(); }
+    });
+  });
+
+  /* Scroll reveal */
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduced.matches){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add('is-in'); io.unobserve(en.target); }
+      });
+    }, {threshold: 0.12, rootMargin: '0px 0px -6% 0px'});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('is-in'); });
+  }
+
+  /* Contact form: validation + honest preview success */
+  var form = document.getElementById('contact-form');
+  var success = document.getElementById('contact-success');
+  var live = document.getElementById('contact-live');
+  var fields = [
+    {el: document.getElementById('field-name'), err: document.getElementById('error-name'),
+     test: function(v){ return v.trim().length >= 2; }, msg: 'Please enter your name.'},
+    {el: document.getElementById('field-email'), err: document.getElementById('error-email'),
+     test: function(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); }, msg: 'Please enter a valid email address.'},
+    {el: document.getElementById('field-type'), err: document.getElementById('error-type'),
+     test: function(v){ return v !== ''; }, msg: 'Please choose a project type.'},
+    {el: document.getElementById('field-details'), err: document.getElementById('error-details'),
+     test: function(v){ return v.trim().length >= 10; }, msg: 'Please add a few details (at least 10 characters).'}
+  ];
+  function validate(f){
+    var ok = f.test(f.el.value);
+    f.el.setAttribute('aria-invalid', String(!ok));
+    f.err.textContent = ok ? '' : f.msg;
+    f.err.hidden = ok;
+    return ok;
+  }
+  fields.forEach(function(f){
+    f.el.addEventListener('blur', function(){ if (f.el.value || f.el.getAttribute('aria-invalid') === 'true') validate(f); });
+    f.el.addEventListener('input', function(){ if (f.el.getAttribute('aria-invalid') === 'true') validate(f); });
+    f.el.addEventListener('change', function(){ if (f.el.getAttribute('aria-invalid') === 'true') validate(f); });
+  });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var firstBad = null;
+    fields.forEach(function(f){ if (!validate(f) && !firstBad) firstBad = f; });
+    if (firstBad){
+      live.textContent = 'Please fix the highlighted fields.';
+      firstBad.el.focus();
+      return;
+    }
+    form.hidden = true;
+    success.hidden = false;
+    live.textContent = 'Thank you. This is a preview form, so nothing has been sent yet.';
+    document.getElementById('contact-success-title').focus();
+  });
+  document.getElementById('contact-again').addEventListener('click', function(){
+    form.reset();
+    fields.forEach(function(f){ f.el.removeAttribute('aria-invalid'); f.err.hidden = true; f.err.textContent = ''; });
+    success.hidden = true;
+    form.hidden = false;
+    document.getElementById('field-name').focus();
+  });
+
+  document.querySelectorAll('[data-year]').forEach(function(el){
+    el.textContent = String(new Date().getFullYear());
+  });
+})();
+</script>
+</body>
+</html>

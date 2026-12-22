@@ -2,13 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, ChevronDown, Compass, Grid2X2 } from "lucide-react";
-import { triggerPlatformTour } from "@/components/PlatformTour";
+import { ArrowUpRight, ChevronDown, Grid2X2 } from "lucide-react";
 import {
   ALL_EDITIONS,
   EDITION_CATEGORIES,
   FLAGSHIP_EDITIONS,
-  getEditionByKey,
   type EditionKey,
 } from "@/data/editions";
 
@@ -35,8 +33,6 @@ export function EditionSwitcher({
 
   const isPill = shape === "pill";
   const isBrutal = shape === "brutal";
-  const currentDef = getEditionByKey(active);
-  const isNonFlagship = Boolean(currentDef && !currentDef.flagship);
 
   useEffect(() => {
     const onOpenCommand = () => setOpen(true);
@@ -70,7 +66,6 @@ export function EditionSwitcher({
     return (
       <div
         role="group"
-        data-tour="mobile-edition-grid"
         aria-label="Switch HAE Services portfolio edition"
         className={`space-y-2 ${
           isPill
@@ -82,14 +77,14 @@ export function EditionSwitcher({
       >
         <div className="flex items-center justify-between px-1.5 py-1">
           <span className="font-mono text-[11px] text-gold tabular">
-            12 Obsidian &amp; Gold Editions
+            4 Shortlisted Editions
           </span>
           <Link
-            href="/editions"
+            href="/select/"
             onClick={onNavigate}
             className="inline-flex items-center gap-1 text-xs font-semibold text-gold-bright hover:underline"
           >
-            <span>Compare All</span>
+            <span>Design Selection</span>
             <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
           </Link>
         </div>
@@ -135,7 +130,7 @@ export function EditionSwitcher({
   const menuRadius = isPill ? "rounded-[20px]" : "";
 
   return (
-    <div ref={containerRef} data-tour="edition-switcher" className="relative inline-flex items-center">
+    <div ref={containerRef} className="relative inline-flex items-center">
       <div
         role="group"
         aria-label="Switch portfolio theme edition"
@@ -164,24 +159,17 @@ export function EditionSwitcher({
 
         <button
           type="button"
-          data-tour="edition-switcher-toggle"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-haspopup="menu"
           className={`pressable inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap px-2.5 py-1 text-xs font-semibold transition-colors ${itemRadius} ${
-            open || isNonFlagship || active === "editions"
+            open
               ? "bg-gold text-obsidian-deep"
               : "text-gold-bright hover:bg-gold/15"
           }`}
         >
           <Grid2X2 className="h-3.5 w-3.5" strokeWidth={1.75} />
-          <span>
-            {isNonFlagship && currentDef
-              ? `${currentDef.label} · 12`
-              : active === "editions"
-                ? "All 12"
-                : "12 Styles"}
-          </span>
+          <span>4 Styles</span>
           <ChevronDown
             className={`h-3.5 w-3.5 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
             strokeWidth={1.75}
@@ -192,8 +180,7 @@ export function EditionSwitcher({
       {open && (
         <div
           role="menu"
-          data-tour="edition-switcher-menu"
-          aria-label="All 12 HAE Services portfolio editions"
+          aria-label="Shortlisted HAE Services portfolio editions"
           className={`specimen-stage-enter absolute top-full right-0 z-50 mt-2.5 w-[min(92vw,680px)] border ${
             isBrutal ? "border-2 border-gold brutal-gold" : "hairline-gold"
           } bg-obsidian-deep p-5 ${menuRadius}`}
@@ -201,39 +188,28 @@ export function EditionSwitcher({
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-rule-subtle pb-3.5">
             <div>
               <p className="text-sm font-semibold text-alabaster">
-                HAE Services — 12 Obsidian &amp; Sovereign Gold Editions
+                HAE Services — 4 Shortlisted Editions
               </p>
               <p className="mt-0.5 text-xs text-stone-dim">
-                Same dark black &amp; brushed gold palette expressed across 12 distinct architectures.
+                Shortlisted for team selection — plus Muse variants A–E on the Design Selection page.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  setOpen(false);
-                  triggerPlatformTour("tour");
-                }}
-                className={`pressable inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap border hairline-gold bg-basalt px-3 py-1.5 text-xs font-semibold text-gold-bright hover:border-gold ${itemRadius}`}
-              >
-                <Compass className="h-3.5 w-3.5" strokeWidth={1.75} />
-                <span>Guided Tour</span>
-              </button>
               <Link
-                href="/editions"
+                href="/select/"
                 onClick={() => {
                   setOpen(false);
                   onNavigate?.();
                 }}
                 className={`pressable inline-flex items-center gap-1.5 whitespace-nowrap bg-gold px-3.5 py-1.5 text-xs font-semibold text-obsidian-deep hover:bg-gold-bright ${itemRadius}`}
               >
-                <span>Gallery &amp; Guide</span>
+                <span>Design Selection</span>
                 <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.8} />
               </Link>
             </div>
           </div>
 
-          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
             {EDITION_CATEGORIES.filter((c) => c.id !== "all").map((cat) => {
               const items = ALL_EDITIONS.filter((e) => e.category === cat.id);
               return (

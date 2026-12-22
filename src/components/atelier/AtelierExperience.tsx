@@ -96,7 +96,7 @@ export function AtelierExperience() {
 
           <button
             type="button"
-            data-tour="mobile-menu-trigger"
+
             onClick={() =>
               setMobileOpen((o) => {
                 const next = !o;

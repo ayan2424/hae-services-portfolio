@@ -15,7 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: ed.href === "/" ? 1 : ed.flagship ? 0.9 : 0.85,
     })),
     {
-      url: `${baseUrl}/editions`,
+      url: `${baseUrl}/select`,
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.95,
