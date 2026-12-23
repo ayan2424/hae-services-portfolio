@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { BrandMark } from "@/components/BrandMark";
-import { EditionSwitcher } from "@/components/EditionSwitcher";
 import { AtelierHero } from "./AtelierHero";
 import { DisciplineLedger } from "@/components/DisciplineLedger";
 import { MethodSection } from "@/components/MethodSection";
@@ -83,7 +82,6 @@ export function AtelierExperience() {
           </nav>
 
           <div className="hidden items-center gap-3 md:flex">
-            <EditionSwitcher active="atelier" shape="sharp" />
             <button
               type="button"
               onClick={() => scrollToCommission()}
@@ -118,12 +116,6 @@ export function AtelierExperience() {
 
         {mobileOpen && (
           <div className="border-t hairline-gold bg-obsidian-deep px-5 py-5 md:hidden">
-            <EditionSwitcher
-              active="atelier"
-              shape="sharp"
-              mobile
-              onNavigate={() => setMobileOpen(false)}
-            />
             <nav className="mt-3 flex flex-col gap-1">
               {ATELIER_NAV.map((item) => (
                 <a

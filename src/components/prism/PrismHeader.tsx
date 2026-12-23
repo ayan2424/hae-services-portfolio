@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { PrismMark } from "./PrismMark";
-import { EditionSwitcher } from "@/components/EditionSwitcher";
 import { STUDIO_PROFILE } from "@/data/portfolio";
 
 interface PrismHeaderProps {
@@ -59,7 +58,6 @@ export function PrismHeader({ onCommissionClick }: PrismHeaderProps) {
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
-          <EditionSwitcher active="prism" shape="pill" />
 
           <button
             type="button"
@@ -98,12 +96,6 @@ export function PrismHeader({ onCommissionClick }: PrismHeaderProps) {
           id="prism-mobile-drawer"
           className="mt-2 rounded-[18px] border hairline-gold bg-basalt p-4 md:hidden"
         >
-          <EditionSwitcher
-            active="prism"
-            shape="pill"
-            mobile
-            onNavigate={() => setMobileOpen(false)}
-          />
 
           <nav aria-label="Mobile navigation" className="mt-3 flex flex-col gap-1">
             {PRISM_NAV.map((item) => (

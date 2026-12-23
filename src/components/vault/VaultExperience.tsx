@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { PrismMark } from "@/components/prism/PrismMark";
-import { EditionSwitcher } from "@/components/EditionSwitcher";
 import { VaultHero } from "./VaultHero";
 import { PrismWorks } from "@/components/prism/PrismWorks";
 import { CommissionComposer } from "@/components/CommissionComposer";
@@ -83,7 +82,6 @@ export function VaultExperience() {
           </nav>
 
           <div className="hidden items-center gap-3 md:flex">
-            <EditionSwitcher active="vault" shape="pill" />
             <button
               type="button"
               onClick={() => launchBrief()}
@@ -118,12 +116,6 @@ export function VaultExperience() {
 
         {mobileOpen && (
           <div className="mt-2 rounded-[18px] border hairline-gold bg-basalt p-4 md:hidden">
-            <EditionSwitcher
-              active="vault"
-              shape="pill"
-              mobile
-              onNavigate={() => setMobileOpen(false)}
-            />
             <nav className="mt-3 flex flex-col gap-1">
               {VAULT_NAV.map((item) => (
                 <a
@@ -314,7 +306,6 @@ export function VaultExperience() {
               </div>
             </div>
 
-            <EditionSwitcher active="vault" shape="pill" />
           </div>
 
           <div className="mt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-stone-dim">

@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { BrandMark } from "./BrandMark";
-import { EditionSwitcher } from "./EditionSwitcher";
 import { STUDIO_PROFILE } from "@/data/portfolio";
 
 interface HeaderProps {
@@ -58,7 +57,6 @@ export function Header({ onCommissionClick }: HeaderProps) {
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
-          <EditionSwitcher active="folio" shape="sharp" />
 
           <button
             type="button"
@@ -97,12 +95,6 @@ export function Header({ onCommissionClick }: HeaderProps) {
           id="mobile-nav-drawer"
           className="border-t hairline-gold bg-obsidian-deep px-5 py-5 md:hidden"
         >
-          <EditionSwitcher
-            active="folio"
-            shape="sharp"
-            mobile
-            onNavigate={() => setMobileOpen(false)}
-          />
           <nav aria-label="Mobile navigation" className="mt-3 flex flex-col gap-1">
             {NAV_LINKS.map((item) => (
               <a
