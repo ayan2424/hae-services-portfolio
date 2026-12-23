@@ -36,6 +36,17 @@
     ".next/dev/types/**/*.ts"
   ],
   "exclude": [
-    "node_modules"
+    "node_modules",
+    "src/components/bauhaus",
+    "src/components/bento",
+    "src/components/editions",
+    "src/components/glass",
+    "src/components/os",
+    "src/components/spatial",
+    "src/components/stack",
+    "src/components/swiss",
+    "src/components/terminal",
+    "src/components/PlatformTour.tsx",
+    "src/components/EditionShellHeader.tsx"
   ]
 }
